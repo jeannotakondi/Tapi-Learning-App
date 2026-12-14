@@ -46,7 +46,8 @@ Severity:
 | 19 | No lint script. Prettier is installed but nothing runs it. | Low | 13 Dec, 14 Dec review | Add ESLint and a `format` script, and run both in CI. |
 | 20 | Only engine and content code have tests. No screen is tested, although Testing Library is installed. | Medium | 13 Dec | Start with the word loop and the grown-up gate. |
 | 21 | Not packaged for the App Store or Google Play. | Low | 13 Dec | Capacitor is one option. Decide after the web version is in use. |
-| 22 | Nothing is deployed. The Cloudflare Worker `tapi-learning-app` was a "Hello world" template. | Medium | 14 Dec | Being connected to workers.dev now: see CHANGELOG for the outcome. |
+| 22 | Nothing is deployed. The Cloudflare Worker `tapi-learning-app` is still the "Hello world" dashboard template, with workers.dev off. A deploy on 14 Dec failed because the API token saved for the cloud session has no account permissions. | Medium | 14 Dec | Create an API token from the "Edit Cloudflare Workers" template for Jeannot's account, replace the saved one, then run the deploy command in HANDOVER.md. |
+| 23 | `cf`, Cloudflare's recommended CLI, can't set up this project because it needs Vite 7 or newer, and Tapi is on Vite 5. | Low | 14 Dec | Upgrade Vite (with Vitest and vite-plugin-pwa) in its own pull request, then switch deploys to `cf`. Until then, deploy with the one-off Wrangler command. |
 
 ## Suggested order
 

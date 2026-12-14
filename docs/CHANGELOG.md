@@ -50,6 +50,13 @@ Commits `dbdd513` (code) and `2921c72` (README), plus the docs in this folder.
 - A dry run with 10 UK words worked: 2 were found and licensed (apple, dog, both CC BY 3.0) and 8 weren't on Commons under `En-uk-` names. UK coverage looks thin. The full import hasn't been run yet (see below).
 - The user's privacy settings block Claude from putting their email address into commands. So the full import has to be started by the user with their own contact. Nothing was imported in this session.
 
+### Cloudflare
+
+- The Cloudflare connection works. The account has a `tapi-learning-app` Worker made from a dashboard template ("Hello world", workers.dev off) and an unrelated `educore` Worker. No Pages projects.
+- The user asked to connect workers.dev. Turning it on as-is would have published "Hello world", so the plan was to deploy the app's build as static files and then turn workers.dev on.
+- `cf init .` refused: it needs Vite 7 and Tapi uses Vite 5. The `cf` install was undone. A Wrangler dry run (`--assets dist`) packaged the 66 built files fine.
+- The real deploy failed with "No access to the specified service". The API token saved for the cloud session is valid but sees no accounts, so it has no Workers permissions. Nothing changed on Cloudflare. Next step in KNOWN-ISSUES #22.
+
 ### Checks
 
 - `npm test`: 50 passed. `npx tsc -b --noEmit`: clean. `npm run build`: succeeds.

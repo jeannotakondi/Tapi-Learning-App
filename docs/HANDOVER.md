@@ -91,7 +91,14 @@ This needs sorting out early, and it's a good first task.
 - There is no `main` branch. The GitHub default branch is `claude/great-carson-oebmy8`, which stops at the 25 October work (commit `be43031`).
 - The accent and audio-import work is on `claude/optimistic-cerf-rhi6hi` (commits `dbdd513` and `2921c72`). It has been pushed but not merged, and no pull request exists yet.
 - No pull request has ever been opened on the repository, and there is no CI. Tests only run when someone runs them.
-- Cloudflare: the account has a Worker called `tapi-learning-app`, created from a dashboard template on 13 December. It has no workers.dev address turned on, no custom domain and no bindings, so it isn't serving the app. I found no sign it's linked to this repository, but I didn't check Workers Builds. Treat it as a placeholder. Nothing is deployed anywhere.
+- Cloudflare: the account has a Worker called `tapi-learning-app`, created from a dashboard template on 13 December. It only answers "Hello world", has no workers.dev address turned on, no custom domain and no bindings. I found no sign it's linked to this repository, but I didn't check Workers Builds. Nothing is deployed anywhere.
+- Deploying to workers.dev was tried on 14 December and failed: the API token saved for the cloud session is valid but has no account permissions. Once a token made from Cloudflare's "Edit Cloudflare Workers" template is in place, this deploys the app and turns on its workers.dev address (`tapi-learning-app.<account subdomain>.workers.dev`). It replaces the "Hello world" code:
+
+```bash
+npm run build && npx wrangler@4.173.1 deploy --assets dist --name tapi-learning-app --compatibility-date 2026-12-14
+```
+
+  On your own computer, run `npx wrangler@4.173.1 login` first. A workers.dev address is public, so anyone with the link can open the app. Cloudflare recommends its newer `cf` CLI, but `cf` needs Vite 7 and Tapi is on Vite 5 (see KNOWN-ISSUES).
 
 Suggested setup: create `main` from the reviewed branch and make it the default, protect it, add a GitHub Actions workflow that runs `npm ci`, `npm test` and `npm run build` on every pull request, then decide how to deploy. Cloudflare Workers static assets or Cloudflare Pages would both suit a static PWA.
 
