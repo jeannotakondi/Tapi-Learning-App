@@ -1,6 +1,6 @@
 # Tapi
 
-Tapi teaches children aged 4 to 7 to read and spell in British English. A child drags sound tiles into slots to rebuild a word, hears the sounds blend together, and watches the word come alive. Parents use it at home and teachers can set it up for a class. It runs offline.
+Tapi teaches children aged 4 to 7 to read and spell in English, spoken in a British (UK) or American (US) accent. A child drags sound tiles into slots to rebuild a word, hears the sounds blend together, and watches the word come alive. Parents use it at home and teachers can set it up for a class. It runs offline.
 
 The teaching rules come from the lesson plan (October 2026):
 
@@ -40,18 +40,46 @@ For grown-ups (hold the Grown-ups button for 3 seconds):
 
 ## Before children use it
 
-- **There's no real audio yet.** The app plays human recordings when they exist and falls back to the device's computer voice. Computer voices add an "uh" to short sounds like t and p, which breaks blending, so the stand-in is only for testing. The app needs 802 recordings in total. The checklist on any child's page lists every file name and what to say.
+- **There's very little real audio yet.** The app plays human recordings when they exist and falls back to the device's computer voice. Computer voices add an "uh" to short sounds like t and p, which breaks blending, so the stand-in is only for testing. Each accent needs 802 recordings. The importer below can fill in some single words from Wikimedia Commons, but sounds, blends, Tapi's lines and story pages still need a person to record them. The checklist on any child's page lists every file name and what to say.
+- **The lessons follow the UK programme in both accents.** The order and tiles come from Letters and Sounds. Some sounds are said differently in American English, such as ar, or, er, air and the o in "dog". Ask a US phonics teacher to check the US sound recordings before American children use them.
 - **The artwork is a placeholder.** Tapi is an SVG drawn from the Stitch mock-ups. Word pictures and avatars are emoji, which look different on each device.
 - **Some word lists need checking.** The Stage 4 and Stage 5 tricky words come from memory in the lesson plan, not from a verified source. Check them against the original Letters and Sounds document.
 - **Some rules are my guesses, to tune with real children.** That covers the star cut-offs, the review threshold of 3, and how a placement miss is counted: a wrong first pick, or more than one wrong tile.
 - **Stage 0 has no everyday sound effects yet.** Letters and Sounds Phase 1 includes environmental sounds (a doorbell, a dog barking). Those need sound-effect recordings.
 - **Two lessons go over the plan's sound count.** Stage 1 lesson 1 introduces 4 sounds (s a t p) and lesson 9 introduces 3 (f ff l). The plan says 1 or 2 per lesson, but there aren't enough real words otherwise.
 
+## Accents
+
+Each child has an accent, chosen when they're added and changeable on their page in the grown-up area. Tapi only plays recordings in that child's accent. If a word hasn't been recorded in it, Tapi uses the computer voice in that accent, never a recording in the other one. Children saved before accents existed are set to UK.
+
 ## Adding recordings
 
 1. Open a child in the grown-up area and use "Download checklist (CSV)" or "Copy for a spreadsheet".
-2. Save each recording as `public/audio/<set>/<name>.mp3`, using the exact file name from the checklist. The sets are `sounds`, `words`, `blends`, `tapi` and `stories`.
+2. Save each recording as `public/audio/<accent>/<set>/<name>.mp3`, using the exact file name from the checklist. The accents are `uk` and `us`. The sets are `sounds`, `words`, `blends`, `tapi` and `stories`. Each child's checklist is for their own accent.
 3. Run `npm run audio:manifest` so the app knows which files exist, then rebuild.
+
+## Importing openly licensed word recordings
+
+`npm run audio:import` fills in single words from Wikimedia Commons, using the pronunciation files Wiktionary uses. It looks for `En-uk-<word>.ogg` and `En-gb-<word>.ogg` for UK English and `En-us-<word>.ogg` for US English. Other English recordings on Commons don't say which accent they are, so it skips them.
+
+```
+npm run audio:import -- --contact you@example.org
+```
+
+- `--contact` is required. Wikimedia asks automated tools to give an email or web address, and limits the ones that don't. You can set `TAPI_AUDIO_CONTACT` instead.
+- `--accent uk` or `--accent us` does one accent. The default is both.
+- `--limit 20 --dry-run` looks up 20 words per accent and reports what it would import, without downloading anything.
+- `--refresh` imports again words that an earlier run imported.
+
+What it does:
+
+- It only takes public domain, CC0, CC BY and CC BY-SA files. Non-commercial (NC), no-derivatives (ND) and anything else is refused and listed in the report.
+- It converts each file to MP3, trims the silence at each end and levels the volume. It needs ffmpeg.
+- It never replaces a recording it didn't import, so your own recordings are safe. A recording you add later in place of an imported one wins too: delete the imported file and its entry in `public/audio/credits.json`, then add yours.
+- Every imported file gets a credit (author, licence, source link and what was changed) in `public/audio/credits.json`. The app shows these under "Audio credits" in the grown-up area, as the CC BY licences require. Keep that list in the app if you publish it.
+- It rebuilds the manifest at the end and prints what it imported, what wasn't on Commons and what was refused.
+
+Listen to imported words before children hear them. The speakers are volunteers, recording quality varies, and some say a word differently from how Tapi teaches it. I'm not a lawyer: if Tapi will be sold, ask one to confirm that the credits page meets the CC BY-SA terms for the changed files.
 
 ## Running it
 
@@ -63,6 +91,7 @@ npm run dev        # local development
 npm test           # curriculum, game rules and progress tests
 npm run build      # production build in dist/, installable and offline
 npm run preview    # serve the production build
+npm run audio:import -- --contact you@example.org   # openly licensed word recordings
 ```
 
 `npx vite build --mode artifact` makes a copy in `dist-artifact/` without the offline installer, for hosts that can't run one. `node scripts/make-artifact-page.mjs` then turns it into a page for a claude.ai artifact.
@@ -73,7 +102,7 @@ The build is a static web app. It can go on any static host, and it can be wrapp
 
 - `src/curriculum/english/` has the lessons. `sounds.ts` is the spelling table, `lessons.ts` holds Stages 1 to 5, `stage0.ts` the listening games and `stories.ts` the stories. Each word is written as its tiles: `w('kick', 'k i ck')`, `w('book', 'b oo:oo_short k')` for a second sound, `w('cake', 'c a-e k')` for a split spelling.
 - `src/engine/` has the game rules: tiles, stars, review words, the placement game and progress summaries. It has no UI code.
-- `src/audio/` plays recordings and falls back to the computer voice.
+- `src/audio/` plays recordings and falls back to the computer voice. `openAudio.ts` holds the import rules, and `scripts/import-open-audio.ts` does the downloading.
 - `src/store/` keeps profiles and progress in the browser's local storage. Nothing leaves the device.
 - `src/screens/` holds the screens, and `src/components/` the shared pieces.
 - `design/stitch/` has the screenshots and HTML exported from the Stitch project "Tapi Kids Literacy App".
