@@ -1,4 +1,5 @@
 import { LAND_NAMES, track } from '../../curriculum';
+import { AudioCredits } from './AudioCredits';
 import { Icon } from '../../components/Icon';
 import { Avatar } from '../../components/ui';
 import { navigate } from '../../router';
@@ -31,7 +32,7 @@ export function ParentHome() {
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-label-lg">{p.name}</span>
                     <span className="block text-body-sm text-on-surface-variant">
-                      Stage {p.stage}: {LAND_NAMES[land]}
+                      Stage {p.stage}: {LAND_NAMES[land]} · {p.accent === 'us' ? 'US' : 'UK'} English
                     </span>
                   </span>
                   <Icon name="next" className="h-5 w-5 text-outline" />
@@ -48,6 +49,7 @@ export function ParentHome() {
           <Icon name="plus" /> Add a child
         </button>
       </section>
+      <AudioCredits />
     </ParentShell>
   );
 }

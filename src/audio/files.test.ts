@@ -30,10 +30,14 @@ describe('audio files', () => {
     expect(keys).toContain('stories/story-1-p1');
   });
 
-  it('marks what is already recorded in the checklist', () => {
+  it('marks what is already recorded, per accent, in the checklist', () => {
     const clips = requiredClips().slice(0, 2);
-    const csv = recordingChecklistCsv(clips, { sounds: { s: 's.mp3' } });
-    expect(csv.split('\n')[1]).toContain('"yes"');
-    expect(csv.split('\n')[2]).toContain('"no"');
+    const manifest = { uk: { sounds: { [clips[0].key]: `${clips[0].key}.mp3` } } };
+    const uk = recordingChecklistCsv(clips, manifest, 'uk').split('\n');
+    expect(uk[1]).toContain(`"uk/sounds/${clips[0].key}.mp3"`);
+    expect(uk[1]).toContain('"yes"');
+    expect(uk[2]).toContain('"no"');
+    // A UK recording doesn't count for the US checklist.
+    expect(recordingChecklistCsv(clips, manifest, 'us').split('\n')[1]).toContain('"no"');
   });
 });

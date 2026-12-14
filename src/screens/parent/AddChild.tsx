@@ -1,21 +1,24 @@
 import { type FormEvent, useState } from 'react';
+import type { Accent } from '../../audio/files';
 import { LAND_NAMES, track } from '../../curriculum';
 import { Avatar, AVATAR_IDS } from '../../components/ui';
 import { navigate } from '../../router';
 import { createProfile, selectProfile } from '../../store/actions';
 import type { AvatarId } from '../../store/store';
+import { AccentPicker } from './AccentPicker';
 import { ParentShell } from './ParentShell';
 
 export function AddChild() {
   const [name, setName] = useState('');
   const [avatar, setAvatar] = useState<AvatarId>('lion');
+  const [accent, setAccent] = useState<Accent>('uk');
   const [start, setStart] = useState<'placement' | 'choose'>('placement');
   const [stage, setStage] = useState(1);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    const profile = createProfile({ name, avatar, stage: start === 'choose' ? stage : 1 });
+    const profile = createProfile({ name, avatar, accent, stage: start === 'choose' ? stage : 1 });
     if (start === 'placement') {
       selectProfile(profile.id);
       navigate({ name: 'placement' });
@@ -70,6 +73,8 @@ export function AddChild() {
             ))}
           </div>
         </fieldset>
+
+        <AccentPicker name="accent" value={accent} onChange={setAccent} />
 
         <fieldset className="space-y-2">
           <legend className="text-label-md">Where to start</legend>

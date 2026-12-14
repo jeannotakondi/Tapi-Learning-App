@@ -1,7 +1,16 @@
 {
-  "sounds": {},
-  "words": {},
-  "blends": {},
-  "tapi": {},
-  "stories": {}
+  "uk": {
+    "sounds": {},
+    "words": {},
+    "blends": {},
+    "tapi": {},
+    "stories": {}
+  },
+  "us": {
+    "sounds": {},
+    "words": {},
+    "blends": {},
+    "tapi": {},
+    "stories": {}
+  }
 }

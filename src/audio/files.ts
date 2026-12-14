@@ -3,7 +3,33 @@ import { TAPI_LINES } from './lines';
 
 export type ClipKind = 'sounds' | 'words' | 'blends' | 'tapi' | 'stories';
 
-export type AudioManifest = Partial<Record<ClipKind, Record<string, string>>>;
+/** The two accents Tapi speaks. Each child picks one; recordings never mix them. */
+export type Accent = 'uk' | 'us';
+export const ACCENTS: readonly Accent[] = ['uk', 'us'];
+export const ACCENT_NAMES: Record<Accent, string> = { uk: 'British English (UK)', us: 'American English (US)' };
+/** Language tag for the stand-in computer voice. */
+export const ACCENT_LANG: Record<Accent, string> = { uk: 'en-GB', us: 'en-US' };
+
+/** Recordings that exist, per accent then per set: key -> file name. */
+export type ClipSet = Partial<Record<ClipKind, Record<string, string>>>;
+export type AudioManifest = Partial<Record<Accent, ClipSet>>;
+
+/** One imported recording that needs a credit (from public/audio/credits.json). */
+export interface AudioCredit {
+  accent: Accent;
+  kind: ClipKind;
+  key: string;
+  /** The word that is spoken. */
+  word: string;
+  /** Where it came from, e.g. "File:En-uk-cat.ogg" on Wikimedia Commons. */
+  source: string;
+  sourceUrl: string;
+  author: string;
+  licence: string;
+  licenceUrl: string;
+  /** What Tapi changed, which CC licences ask us to say. */
+  changes: string;
+}
 
 /** Safe file name for a word or spelling: "a-e" stays "a-e", "Mr" becomes "mr". */
 export function fileKey(text: string): string {
@@ -65,16 +91,20 @@ export function requiredClips(): RequiredClip[] {
   return [...clips.values()];
 }
 
-export function clipPath(kind: ClipKind, file: string): string {
-  return `${import.meta.env.BASE_URL}audio/${kind}/${file}`;
+export function clipPath(accent: Accent, kind: ClipKind, file: string): string {
+  return `${import.meta.env.BASE_URL}audio/${accent}/${kind}/${file}`;
 }
 
-/** Spreadsheet for the person recording audio: what to say and the exact file name. */
-export function recordingChecklistCsv(clips: RequiredClip[], manifest: AudioManifest): string {
+export function isRecorded(manifest: AudioManifest, accent: Accent, kind: ClipKind, key: string): boolean {
+  return Boolean(manifest[accent]?.[kind]?.[key]);
+}
+
+/** Spreadsheet for the person recording audio in one accent: what to say and the exact file name. */
+export function recordingChecklistCsv(clips: RequiredClip[], manifest: AudioManifest, accent: Accent): string {
   const escape = (value: string) => `"${value.replace(/"/g, '""')}"`;
   const rows = clips.map((c) => {
-    const recorded = Boolean(manifest[c.kind]?.[c.key]);
-    return [c.kind, `${c.kind}/${c.key}.mp3`, c.script, recorded ? 'yes' : 'no'].map(escape).join(',');
+    const recorded = isRecorded(manifest, accent, c.kind, c.key);
+    return [ACCENT_NAMES[accent], c.kind, `${accent}/${c.kind}/${c.key}.mp3`, c.script, recorded ? 'yes' : 'no'].map(escape).join(',');
   });
-  return ['set,file,what to say,recorded', ...rows].join('\n');
+  return ['accent,set,file,what to say,recorded', ...rows].join('\n');
 }

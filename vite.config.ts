@@ -13,11 +13,11 @@ export default defineConfig(({ mode }) => ({
     mode !== 'artifact' &&
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icons/*.svg', 'audio/manifest.json'],
+        includeAssets: ['icons/*.svg', 'audio/manifest.json', 'audio/credits.json'],
         manifest: {
           name: 'Tapi: learn to read',
           short_name: 'Tapi',
-          description: 'Phonics and spelling games for children aged 4 to 7, in English and French.',
+          description: 'Phonics and spelling games for children aged 4 to 7, in UK and US English.',
           theme_color: '#38a169',
           background_color: '#faf7f2',
           display: 'standalone',

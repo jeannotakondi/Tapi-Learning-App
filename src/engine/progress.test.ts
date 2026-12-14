@@ -7,6 +7,7 @@ const profile: Profile = {
   id: 'p1',
   name: 'Sam',
   avatar: 'whale',
+  accent: 'uk',
   stage: 1,
   lessons: { '1-1': { stars: 3, completedAt: '' }, '1-3': { stars: 2, completedAt: '' } },
   words: { cat: 3, sat: 2 },
@@ -101,5 +102,18 @@ describe('saved data from version 1', () => {
     expect(p.words).toEqual({ cat: 3 });
     expect(p.misses).toEqual({ b: 2 });
     expect(p.review).toEqual(['a']);
+    expect(p.accent).toBe('uk');
+  });
+});
+
+describe('saved data from before accents', () => {
+  it('gives old profiles British English and keeps settings', () => {
+    const migrated = migrate({
+      version: 2,
+      settings: { volume: 0.3 },
+      profiles: [{ id: 'x', name: 'Ada', avatar: 'bunny', stage: 1 }, { id: 'y', name: 'Bo', avatar: 'fox', stage: 1, accent: 'us' }],
+    });
+    expect(migrated.profiles.map((p) => p.accent)).toEqual(['uk', 'us']);
+    expect(migrated.settings.volume).toBe(0.3);
   });
 });

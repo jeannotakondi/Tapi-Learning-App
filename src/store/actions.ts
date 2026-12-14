@@ -1,3 +1,4 @@
+import type { Accent } from '../audio/files';
 import { LAST_STAGE } from '../engine/lessonPlan';
 import { type AvatarId, type Profile, setState } from './store';
 
@@ -18,11 +19,12 @@ function newId(): string {
     : `p-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-export function createProfile(input: { name: string; avatar: AvatarId; stage: number }): Profile {
+export function createProfile(input: { name: string; avatar: AvatarId; accent: Accent; stage: number }): Profile {
   const profile: Profile = {
     id: newId(),
     name: input.name.trim(),
     avatar: input.avatar,
+    accent: input.accent,
     stage: input.stage,
     lessons: {},
     words: {},
@@ -59,6 +61,10 @@ export function setStage(id: string, stage: number) {
 
 export function recordPlacement(id: string, stage: number) {
   updateProfile(id, (p) => ({ ...p, stage, placement: { stage, at: new Date().toISOString() } }));
+}
+
+export function setAccent(id: string, accent: Accent) {
+  updateProfile(id, (p) => ({ ...p, accent }));
 }
 
 export function setVolume(volume: number) {

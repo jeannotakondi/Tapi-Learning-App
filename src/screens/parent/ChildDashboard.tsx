@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { recordingChecklistCsv, requiredClips } from '../../audio/files';
+import { ACCENT_NAMES, isRecorded, recordingChecklistCsv, requiredClips } from '../../audio/files';
 import { getManifest, loadManifest, say } from '../../audio/player';
 import { allLessons, allStories, LAND_NAMES, track } from '../../curriculum';
 import { LAST_STAGE } from '../../engine/lessonPlan';
@@ -7,8 +7,9 @@ import { graphemesLearned, lastSevenDays, soundForKey, soundsToPractise, trickyW
 import { Icon } from '../../components/Icon';
 import { Avatar, AVATAR_IDS } from '../../components/ui';
 import { navigate } from '../../router';
-import { deleteProfile, renameProfile, selectProfile, setStage, setVolume } from '../../store/actions';
+import { deleteProfile, renameProfile, selectProfile, setAccent, setStage, setVolume } from '../../store/actions';
 import { useAppState } from '../../store/store';
+import { AccentPicker } from './AccentPicker';
 import { ParentShell } from './ParentShell';
 
 const card = 'rounded-lg bg-surface-container-low p-space-md shadow-sm';
@@ -44,12 +45,13 @@ export function ChildDashboard({ profileId }: { profileId: string }) {
 
   const clips = requiredClips();
   const manifest = getManifest();
-  const recorded = clips.filter((c) => manifest[c.kind]?.[c.key]).length;
+  const accent = profile.accent;
+  const recorded = clips.filter((c) => isRecorded(manifest, accent, c.kind, c.key)).length;
 
   const downloadChecklist = () => {
-    const csv = recordingChecklistCsv(clips, manifest);
+    const csv = recordingChecklistCsv(clips, manifest, accent);
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'tapi-recording-checklist.csv' });
+    const a = Object.assign(document.createElement('a'), { href: url, download: `tapi-recording-checklist-${accent}.csv` });
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -260,6 +262,8 @@ export function ChildDashboard({ profileId }: { profileId: string }) {
             </button>
           </div>
 
+          <AccentPicker name={`accent-${profile.id}`} value={accent} onChange={(a) => setAccent(profile.id, a)} />
+
           <label className="block space-y-2">
             <span className="flex justify-between text-label-md">
               Voice and sound volume <span className="text-on-surface-variant">{Math.round(volume * 100)}%</span>
@@ -297,7 +301,9 @@ export function ChildDashboard({ profileId }: { profileId: string }) {
       <section className="space-y-space-sm">
         <h3 className="px-1 text-headline-md">Recordings</h3>
         <div className={`${card} space-y-space-sm`}>
-          <p className="text-body-md">{manifestLoaded ? `${recorded} of ${clips.length}` : '…'} recordings are in place.</p>
+          <p className="text-body-md">
+            {manifestLoaded ? `${recorded} of ${clips.length}` : '…'} recordings are in place for {ACCENT_NAMES[accent]}.
+          </p>
           <p className="text-body-sm text-on-surface-variant">
             Until a sound is recorded by a real voice, Tapi uses this device&apos;s computer voice as a stand-in. Computer voices often add
             an extra &quot;uh&quot; to short sounds, so they are fine for testing but not for children.
@@ -315,7 +321,7 @@ export function ChildDashboard({ profileId }: { profileId: string }) {
               onClick={() => {
                 // Some embedded viewers block downloads; copying works there and pastes into a spreadsheet.
                 navigator.clipboard
-                  .writeText(recordingChecklistCsv(clips, manifest).replace(/","/g, '"\t"'))
+                  .writeText(recordingChecklistCsv(clips, manifest, accent).replace(/","/g, '"\t"'))
                   .then(() => setCopied('copied'))
                   .catch(() => setCopied('failed'));
               }}

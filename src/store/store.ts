@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import type { Accent } from '../audio/files';
 
 export type AvatarId = 'lion' | 'bunny' | 'whale' | 'fox' | 'frog' | 'owl';
 
@@ -11,6 +12,8 @@ export interface Profile {
   id: string;
   name: string;
   avatar: AvatarId;
+  /** Which accent Tapi speaks to this child. */
+  accent: Accent;
   stage: number;
   lessons: Record<string, LessonResult>;
   /** Best stars per word. */
@@ -45,7 +48,15 @@ const initialState: AppState = { version: 2, profiles: [], settings: { volume: 0
 
 /** Version 1 had English and French progress side by side. Keep the English part. */
 export function migrate(raw: any): AppState {
-  if (raw?.version === 2) return { ...initialState, ...raw };
+  if (raw?.version === 2) {
+    return {
+      ...initialState,
+      ...raw,
+      settings: { ...initialState.settings, ...raw.settings },
+      // Profiles saved before accents existed were British English.
+      profiles: (raw.profiles ?? []).map((p: any) => ({ ...p, accent: p.accent === 'us' ? 'us' : 'uk' })),
+    };
+  }
   if (raw?.version !== 1) return initialState;
   const englishOnly = (record: Record<string, any> = {}, prefix: string) =>
     Object.fromEntries(
@@ -62,6 +73,7 @@ export function migrate(raw: any): AppState {
         id: p.id,
         name: p.name,
         avatar: p.avatar,
+        accent: 'uk',
         stage: p.stage?.en ?? 1,
         lessons: englishOnly(p.lessons, 'en-'),
         words: englishOnly(p.words, 'en-'),

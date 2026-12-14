@@ -1,6 +1,6 @@
 import { LAND_NAMES, track, type Word } from '../curriculum';
 import { getState } from '../store/store';
-import { type AudioManifest, type ClipKind, clipPath, exampleFileKey, fileKey, storyPageKey } from './files';
+import { type Accent, ACCENT_LANG, type AudioManifest, type ClipKind, clipPath, exampleFileKey, fileKey, isRecorded, storyPageKey } from './files';
 import { TAPI_LINES, type TapiLineId } from './lines';
 
 let manifest: AudioManifest = {};
@@ -29,6 +29,12 @@ let finishCurrent: (() => void) | undefined;
 
 const volume = () => getState().settings.volume;
 
+/** The playing child's accent. Grown-up screens with no child playing hear British English. */
+export function currentAccent(): Accent {
+  const s = getState();
+  return s.profiles.find((p) => p.id === s.activeProfileId)?.accent ?? 'uk';
+}
+
 export function stopAudio() {
   generation++;
   current?.pause();
@@ -50,9 +56,10 @@ function playFile(src: string): Promise<void> {
   });
 }
 
-function pickVoice(): SpeechSynthesisVoice | undefined {
+function pickVoice(lang: string): SpeechSynthesisVoice | undefined {
   const voices = speechSynthesis.getVoices();
-  return voices.find((v) => v.lang === 'en-GB') ?? voices.find((v) => v.lang.startsWith('en'));
+  const sameLang = (v: SpeechSynthesisVoice) => v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase();
+  return voices.find(sameLang) ?? voices.find((v) => v.lang.startsWith('en'));
 }
 
 /** Stand-in until recordings exist. Never good enough for isolated sounds. */
@@ -60,8 +67,9 @@ function speakText(text: string, rate = 0.85): Promise<void> {
   if (typeof speechSynthesis === 'undefined' || !text) return Promise.resolve();
   return new Promise((resolve) => {
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-GB';
-    const voice = pickVoice();
+    const lang = ACCENT_LANG[currentAccent()];
+    utterance.lang = lang;
+    const voice = pickVoice(lang);
     if (voice) utterance.voice = voice;
     utterance.rate = rate;
     utterance.pitch = 1.15;
@@ -81,13 +89,15 @@ function speakText(text: string, rate = 0.85): Promise<void> {
 
 async function playClip(kind: ClipKind, key: string, fallbackText: string, rate?: number) {
   await loadManifest();
-  const file = manifest[kind]?.[key];
-  if (file) return playFile(clipPath(kind, file));
+  // Only the child's own accent: a UK child never hears a US recording, or the other way round.
+  const accent = currentAccent();
+  const file = manifest[accent]?.[kind]?.[key];
+  if (file) return playFile(clipPath(accent, kind, file));
   return speakText(fallbackText, rate);
 }
 
 export function hasRecording(kind: ClipKind, key: string): boolean {
-  return Boolean(manifest[kind]?.[key]);
+  return isRecorded(manifest, currentAccent(), kind, key);
 }
 
 export const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
