@@ -17,7 +17,7 @@
 // Every imported file gets a credit in public/audio/credits.json, which the app
 // shows under "Audio credits" in the grown-up area.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -68,8 +68,10 @@ const dryRun = flag('dry-run');
 const refresh = flag('refresh');
 const USER_AGENT = `TapiAudioImport/0.1 (${contact}) node/${process.versions.node}`;
 
-if (!dryRun && spawnSync('ffmpeg', ['-version']).status !== 0) {
-  fail('ffmpeg is needed to convert recordings to MP3. Install it (https://ffmpeg.org/download.html) and run this again.');
+for (const tool of ['ffmpeg', 'ffprobe']) {
+  if (!dryRun && spawnSync(tool, ['-version']).status !== 0) {
+    fail(`${tool} is needed to convert and check recordings. Install ffmpeg (https://ffmpeg.org/download.html), which includes both, and run this again.`);
+  }
 }
 
 // ---------- polite fetching ----------
@@ -104,13 +106,14 @@ async function lookUp(titles: string[]): Promise<Map<string, CommonsFile>> {
       maxlag: '5',
       prop: 'imageinfo',
       iiprop: 'url|extmetadata',
-      iiextmetadatafilter: 'License|LicenseShortName|LicenseUrl|Artist',
+      iiextmetadatafilter: 'License|LicenseShortName|LicenseUrl|Artist|Attribution',
       titles: titles.slice(i, i + BATCH).join('|'),
     });
     let answer: any;
-    for (;;) {
+    for (let tries = 0; ; tries++) {
       answer = await (await politeFetch(`${COMMONS_API}?${params}`, 1000)).json();
       if (answer?.error?.code !== 'maxlag') break;
+      if (tries >= 6) throw new Error('Commons servers stayed overloaded (maxlag). Try again later.');
       console.log('  Commons servers are lagging. Waiting 5s.');
       await sleep(5000);
     }
@@ -133,20 +136,24 @@ function loadCredits(): AudioCredit[] {
   return credits;
 }
 
+/** Written to a temporary file and renamed, so an interrupted run can't leave half a file. */
 function saveCredits(credits: AudioCredit[]) {
-  writeFileSync(creditsFile, JSON.stringify(sortCredits(credits), null, 2) + '\n');
+  const partial = `${creditsFile}.part`;
+  writeFileSync(partial, JSON.stringify(sortCredits(credits), null, 2) + '\n');
+  renameSync(partial, creditsFile);
 }
 
 function durationSeconds(file: string): number {
   const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], { encoding: 'utf8' });
-  return Number(probe.stdout.trim()) || 0;
+  return Number((probe.stdout ?? '').trim()) || 0;
 }
 
 /** Mono MP3, quiet start and end trimmed, loudness levelled so every speaker sounds as loud as the next. */
 function convert(input: string, output: string) {
   const trim = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05';
   const filter = `${trim},areverse,${trim},areverse,loudnorm=I=-16:TP=-1.5:LRA=11`;
-  const run = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', input, '-af', filter, '-ac', '1', '-ar', '44100', '-b:a', '96k', output], {
+  // -f mp3 because the output name ends in .part, which ffmpeg can't guess a format from.
+  const run = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', input, '-af', filter, '-ac', '1', '-ar', '44100', '-b:a', '96k', '-f', 'mp3', output], {
     encoding: 'utf8',
   });
   if (run.status !== 0) throw new Error(`ffmpeg could not convert it: ${run.stderr.trim().split('\n').pop()}`);
@@ -171,6 +178,7 @@ async function main() {
   const tmp = mkdtempSync(join(tmpdir(), 'tapi-audio-'));
   const downloads = new Map<string, string>(); // Same file used for two keys ("cat" and the intro word for c): download once.
   const reports: Partial<Record<Accent, Report>> = {};
+  let importedAny = false;
 
   try {
     for (const accent of accents) {
@@ -211,14 +219,32 @@ async function main() {
             downloads.set(file.url, original);
           }
           const target = join(audioDir, accent, clip.kind, `${clip.key}.mp3`);
-          const partial = join(tmp, `out-${clip.key}.mp3`);
-          convert(original, partial);
+          // Converted next to its target, not in the temp folder: renaming across disks (a tmpfs /tmp) fails.
+          const partial = `${target}.part`;
           mkdirSync(dirname(target), { recursive: true });
-          renameSync(partial, target);
+          try {
+            convert(original, partial);
+          } catch (error) {
+            if (existsSync(partial)) unlinkSync(partial);
+            throw error;
+          }
+          // Credit first, then the file. If the run stops in between, the next run finds a credit with no
+          // file and imports it again. The other order would leave a file that looks like your own recording
+          // and never gets its credit.
           const id = `${accent}/${clip.kind}/${clip.key}`;
+          const before = credits;
           credits = [...credits.filter((c) => `${c.accent}/${c.kind}/${c.key}` !== id), creditFor(clip, accent, file)];
+          saveCredits(credits);
+          try {
+            renameSync(partial, target);
+          } catch (error) {
+            credits = before;
+            saveCredits(credits);
+            if (existsSync(partial)) unlinkSync(partial);
+            throw error;
+          }
           credited.add(id);
-          saveCredits(credits); // After every file, so stopping half way leaves credits matching the files.
+          importedAny = true;
           report.imported.push(clip.script);
           console.log(`  ${clip.script}: ${file.title} (${file.licenceName}, ${Math.round(statSync(target).size / 1024)} KB)`);
         } catch (error) {
@@ -229,11 +255,11 @@ async function main() {
     }
   } finally {
     rmSync(tmp, { recursive: true, force: true });
-  }
-
-  if (!dryRun) {
-    const manifest = spawnSync(process.execPath, [join(root, 'scripts', 'build-audio-manifest.mjs')], { stdio: 'inherit' });
-    if (manifest.status !== 0) fail('The audio manifest could not be rebuilt. See the message above.');
+    // Also when the run stopped part way: files already imported must reach the manifest or the app won't play them.
+    if (importedAny) {
+      const manifest = spawnSync(process.execPath, [join(root, 'scripts', 'build-audio-manifest.mjs')], { stdio: 'inherit' });
+      if (manifest.status !== 0) console.error('The audio manifest could not be rebuilt. Run npm run audio:manifest.');
+    }
   }
 
   console.log(dryRun ? '\nDry run: nothing was downloaded.' : '\nDone.');

@@ -54,7 +54,7 @@ export function migrate(raw: any): AppState {
       ...raw,
       settings: { ...initialState.settings, ...raw.settings },
       // Profiles saved before accents existed were British English.
-      profiles: (raw.profiles ?? []).map((p: any) => ({ ...p, accent: p.accent === 'us' ? 'us' : 'uk' })),
+      profiles: (Array.isArray(raw.profiles) ? raw.profiles : []).map((p: any) => ({ ...p, accent: p.accent === 'us' ? 'us' : 'uk' })),
     };
   }
   if (raw?.version !== 1) return initialState;

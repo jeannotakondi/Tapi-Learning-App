@@ -11,14 +11,21 @@ export function AudioCredits() {
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
 
   useEffect(() => {
+    let current = true;
     fetch(`${import.meta.env.BASE_URL}audio/credits.json`)
       .then((r) => {
         if (r.status === 404) return [];
         if (!r.ok) throw new Error(`the credits file answered ${r.status}`);
         return r.json();
       })
-      .then((credits: AudioCredit[]) => setLoaded({ status: 'ready', credits }))
-      .catch((e: Error) => setLoaded({ status: 'failed', reason: e.message }));
+      .then((credits: unknown) => {
+        if (!Array.isArray(credits)) throw new Error('the credits file is not a list');
+        if (current) setLoaded({ status: 'ready', credits: credits as AudioCredit[] });
+      })
+      .catch((e: Error) => current && setLoaded({ status: 'failed', reason: e.message }));
+    return () => {
+      current = false;
+    };
   }, []);
 
   return (
@@ -38,7 +45,7 @@ export function AudioCredits() {
           <>
             <p className="text-on-surface-variant">
               Some word recordings come from Wikimedia Commons, where people share them under open licences. Thank you to everyone listed
-              here. Each was converted to MP3, with silence trimmed and the volume levelled.
+              here. Each entry says what Tapi changed.
             </p>
             {ACCENTS.map((accent) => {
               const credits = loaded.credits.filter((c) => c.accent === accent);
@@ -60,9 +67,14 @@ export function AudioCredits() {
                           c.licence
                         )}
                         ,{' '}
-                        <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="text-primary underline">
-                          source
-                        </a>
+                        {c.sourceUrl ? (
+                          <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="text-primary underline">
+                            source
+                          </a>
+                        ) : (
+                          c.source
+                        )}
+                        . {c.changes}
                       </li>
                     ))}
                   </ul>

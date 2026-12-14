@@ -7,3 +7,4 @@ coverage
 # Mood-board images stored in Stitch; ownership unconfirmed, so kept out of git
 design/stitch/ref-*
 dist-artifact
+tsconfig.tsbuildinfo

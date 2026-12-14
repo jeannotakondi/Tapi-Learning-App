@@ -17,9 +17,11 @@ for (const accent of accents) {
   for (const kind of kinds) {
     const dir = join(root, accent, kind);
     const entries = {};
-    for (const file of (existsSync(dir) ? readdirSync(dir) : []).sort()) {
-      const { name, ext } = parse(file);
-      if (!formats.includes(ext.toLowerCase()) || entries[name]) continue;
+    // When one clip exists in several formats, the earliest in `formats` wins (MP3 first).
+    const rank = (file) => formats.indexOf(parse(file).ext.toLowerCase());
+    for (const file of (existsSync(dir) ? readdirSync(dir) : []).filter((f) => rank(f) !== -1).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))) {
+      const { name } = parse(file);
+      if (entries[name]) continue;
       entries[name] = file;
       counts[accent]++;
     }

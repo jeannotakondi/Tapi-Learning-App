@@ -32,7 +32,16 @@ export function importableWords(clips: RequiredClip[]): RequiredClip[] {
  */
 export function acceptedLicence(code: string | undefined): boolean {
   if (!code) return false;
-  return /^(cc0|pd(-[a-z0-9-]+)?|cc-by(-sa)?-\d(\.\d)?(-[a-z]+)?)$/i.test(code.trim());
+  const c = code.trim().toLowerCase();
+  // Public domain worldwide only. Codes such as pd-us-* or pd-ineligible-usonly are US-only, so refused.
+  if (/^(cc0|pd|pd-self|pd-author|pd-user|pd-old(-\d+)?)$/.test(c)) return true;
+  // CC BY or BY-SA, one version or several ("cc-by-sa-3.0,2.5,2.0,1.0"), with an optional country port ("-nl").
+  return /^cc-by(-sa)?-\d\.\d(,\d\.\d)*(-[a-z]+)?$/.test(c);
+}
+
+/** Only web links go in the credits page. Anything else (a javascript: link, say) is dropped. */
+export function webLink(url: string | undefined): string {
+  return url && /^https?:\/\//i.test(url) ? url : '';
 }
 
 /** Commons gives the author as HTML ("<a href=...>Name</a>"). Keep the text. */
@@ -59,6 +68,8 @@ export interface CommonsFile {
   licenceName?: string;
   licenceUrl?: string;
   artist?: string;
+  /** How the author asked to be credited, when they did. Takes priority over artist. */
+  attribution?: string;
 }
 
 /** Turns one page of a Commons API answer (formatversion=2) into files by the title that was asked for. */
@@ -83,6 +94,7 @@ export function parseCommonsQuery(answer: any): Map<string, CommonsFile> {
       licenceName: meta.LicenseShortName?.value,
       licenceUrl: meta.LicenseUrl?.value,
       artist: meta.Artist?.value,
+      attribution: meta.Attribution?.value,
     });
   }
   return files;
@@ -97,10 +109,11 @@ export function creditFor(clip: RequiredClip, accent: Accent, file: CommonsFile)
     key: clip.key,
     word: clip.script,
     source: file.title,
-    sourceUrl: file.descriptionUrl,
-    author: plainText(file.artist) || 'Unknown (see source page)',
+    sourceUrl: webLink(file.descriptionUrl),
+    // CC BY asks for credit in the way the author requested. Commons keeps that in "Attribution".
+    author: plainText(file.attribution) || plainText(file.artist) || 'Unknown (see source page)',
     licence: file.licenceName || file.licenceCode || '',
-    licenceUrl: file.licenceUrl ?? '',
+    licenceUrl: webLink(file.licenceUrl),
     changes: CHANGES,
   };
 }

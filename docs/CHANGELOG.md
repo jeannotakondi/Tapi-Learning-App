@@ -1,0 +1,77 @@
+# Changelog
+
+Newest first. Each entry says what changed, why, and what went wrong along the way. Commit hashes are on `claude/optimistic-cerf-rhi6hi` unless noted.
+
+## 14 December 2026: fixes from the second-eyes review
+
+An independent pull request review ([reviews/2026-12-14-second-eyes-review.md](reviews/2026-12-14-second-eyes-review.md)) found three importer bugs that blocked the merge, plus smaller problems. All were fixed before the importer was first run for real:
+
+- Every file would have failed on systems where `/tmp` is a separate disk, because converted files were renamed across disks. They're now written as `<target>.part` next to the target.
+- A run that stopped part way didn't rebuild the manifest. It now always does when something was imported.
+- ffprobe is now checked at start.
+- Each credit is saved before its file is moved into place and rolled back if the move fails. credits.json is written to a temporary file and renamed.
+- Credits use the author's requested attribution (Commons' `Attribution` field) when there is one. Only http(s) links are kept.
+- The public domain rule refuses US-only codes. Multi-version CC codes such as `cc-by-sa-3.0,2.5,2.0,1.0` are accepted.
+- The maxlag retry loop gives up after 6 tries. The credits view checks its data and shows each file's changes. A saved profile list that isn't a list is treated as empty. The manifest prefers MP3 when a clip exists in several formats.
+- `scripts/` is now type-checked (`tsconfig.scripts.json`, `@types/node`, and `npm run typecheck` covers both).
+- `tsconfig.tsbuildinfo` is no longer tracked in git.
+- Tests: 51 passed.
+
+## 14 December 2026: UK and US accents, open-licence audio import, handover docs
+
+Commits `dbdd513` (code) and `2921c72` (README), plus the docs in this folder.
+
+### What changed
+
+- Each child now has an accent, UK or US. It's chosen when adding a child and can be changed on the child's page. `Profile.accent` is new in `src/store/store.ts`, and `migrate()` sets older saved profiles to UK.
+- Audio moved from `public/audio/<set>/` to `public/audio/<accent>/<set>/`. `manifest.json` is now keyed by accent. `scripts/build-audio-manifest.mjs` scans both accents and stops with an error if it finds recordings left in the old layout, so they can't be ignored without anyone noticing.
+- `src/audio/player.ts` plays only recordings in the playing child's accent and sets the computer voice to en-GB or en-US to match. It never falls back to the other accent's recording, because mixing accents would confuse a child learning pronunciation.
+- The recording checklist (CSV) on a child's page is now for that child's accent, with paths like `us/words/cat.mp3`.
+- New `npm run audio:import` (`scripts/import-open-audio.ts`, rules in `src/audio/openAudio.ts`). It finds Wiktionary's word recordings on Wikimedia Commons (`En-uk-`, `En-gb-` and `En-us-` files) and keeps only public domain, CC0, CC BY and CC BY-SA. It converts each to MP3 with ffmpeg (silence trimmed, loudness levelled), writes a credit to `public/audio/credits.json` and rebuilds the manifest. It never replaces a recording it didn't import.
+- New "Audio credits" list in the grown-up area, as CC BY requires.
+- The installed app's description said "in English and French". It now says "in UK and US English". That was the last user-facing trace of French. The v1 migration code that drops old French progress stays, because old saved data still needs it.
+- Added `tsx` as a dev dependency to run the TypeScript import script.
+- Tests: 43 before, 50 after (import rules, accent-aware checklist, accent migration).
+- Docs: README sections on accents and importing. `docs/` added with this changelog, the handover guide, the issue list and the code review.
+
+### Decisions
+
+- Cambridge Dictionary was ruled out as an audio source. The user asked to scrape its pronunciation pages. Its pages say "Material on these pages is copyright Cambridge University Press", and its terms-of-use link was broken (404), so there was no sign of permission to reuse. It also only has whole words read by adults, while Tapi's main gap is isolated phonics sounds. Wikimedia Commons was used instead because each file carries a machine-readable licence.
+- Accent is per child, not per device. A family or class could have both.
+- The lessons stay on the UK Letters and Sounds order for both accents. A separate US curriculum would be a much bigger project. The words were checked for British-only spellings (mum, colour and similar) and none were found. Some sounds differ in American English (ar, or, er, air, the o in "dog"), so a US phonics teacher should check the US sound recordings.
+- Only Commons files named `En-uk-`, `En-gb-` or `En-us-` are imported. Other English recordings on Commons, such as Lingua Libre's, don't say which accent they are.
+
+### Errors and how they were handled
+
+- Wikimedia Commons was blocked by the cloud session's network rules (HTTP 403 from the proxy). Fixed by creating a personal cloud environment, `tapi-learning-app`, that allows `commons.wikimedia.org` and `upload.wikimedia.org`. The user approved it.
+- Commons then answered 429 "too many requests" to the first test call. Wikimedia now limits tools that don't send a contact in their User-Agent to 10 requests a minute ([rate limit rules](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits)). Fixed by making `--contact` required: the importer sends it in the User-Agent, makes one request at a time and waits as long as `Retry-After` says.
+- An attempt to read Commons through Firecrawl instead was refused by the session's safety checks, as a way around Wikimedia's limits. That route was dropped.
+- Node's built-in `fetch` ignored the cloud session's proxy ("fetch failed"). Inside that cloud session only, run the importer with `NODE_USE_ENV_PROXY=1`. This is not needed on a normal computer.
+- A dry run with 10 UK words worked: 2 were found and licensed (apple, dog, both CC BY 3.0) and 8 weren't on Commons under `En-uk-` names. UK coverage looks thin. The full import hasn't been run yet (see below).
+- The user's privacy settings block Claude from putting their email address into commands. So the full import has to be started by the user with their own contact. Nothing was imported in this session.
+
+### Checks
+
+- `npm test`: 50 passed. `npx tsc -b --noEmit`: clean. `npm run build`: succeeds.
+- Browser check on an iPhone-sized screen: a saved child with no accent shows as UK, a new US child saves as US, switching accent updates the recordings count, and there were no console errors.
+- ffmpeg conversion was tested on a made-up file (1.9 s with silence became 0.63 s of sound).
+
+## 13 December 2026: review of the first version
+
+No code changed. A review of the 25 October build found what worked and what didn't. Its findings are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md) (marked "found 13 Dec"). Highlights: no real audio, emoji art, unverified Stage 4 and 5 tricky words, the Next button off screen on small phones, and progress that can fail to save without anyone being told.
+
+While checking, the build rewrote `tsconfig.tsbuildinfo`, a tracked build file. It was reverted rather than committed. Untracking it is on the issue list.
+
+## 25 October 2026: English only, all six stages (`be43031`, default branch)
+
+- Removed the French track. Old saved profiles keep their English progress (saved-data version 1 to 2).
+- Added all six Letters and Sounds stages: Stage 0 listening games (rhyme, claps, first sounds, oral blending) and 38 tile lessons for Stages 1 to 5, 42 in all.
+- Added tricky words, end-of-stage stories, linked split-digraph tiles (a-e) and spellings with two sounds (oo, th, ue).
+- Added the placement game.
+- Tests check that every word and story uses only what has been taught, with no consonant clusters before Stage 4.
+- Grown-up page: tricky words, stories read, placement rerun, delete confirmation and a copyable recording checklist.
+- Added an "artifact" build mode without the service worker, for test hosting.
+
+## 25 October 2026: first playable version (`f99c0cc`)
+
+The first build: the word loop (tiles, slots, blending, stars), the island map, profiles, the grown-up gate and offline install, in English and French.

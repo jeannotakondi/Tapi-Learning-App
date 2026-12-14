@@ -17,16 +17,30 @@ describe('open audio import', () => {
   });
 
   it('accepts only licences Tapi may ship', () => {
-    for (const ok of ['cc0', 'pd', 'pd-self', 'cc-by-2.5', 'cc-by-4.0', 'cc-by-sa-3.0', 'CC-BY-SA-4.0', 'cc-by-sa-2.5-nl']) {
+    for (const ok of ['cc0', 'pd', 'pd-self', 'pd-old-70', 'cc-by-2.5', 'cc-by-4.0', 'cc-by-sa-3.0', 'CC-BY-SA-4.0', 'cc-by-sa-2.5-nl', 'cc-by-sa-3.0,2.5,2.0,1.0']) {
       expect(acceptedLicence(ok), ok).toBe(true);
     }
-    for (const no of [undefined, '', 'cc-by-nc-2.0', 'cc-by-nc-sa-4.0', 'cc-by-nd-3.0', 'gfdl', 'fair use', 'arr']) {
+    for (const no of [undefined, '', 'cc-by-nc-2.0', 'cc-by-nc-sa-4.0', 'cc-by-nd-3.0', 'gfdl', 'fair use', 'arr', 'pd-us-gov', 'pd-ineligible-usonly', 'pd-textlogo']) {
       expect(acceptedLicence(no), String(no)).toBe(false);
     }
   });
 
   it('keeps the author as plain text', () => {
     expect(plainText('<a href="//commons.wikimedia.org/wiki/User:Jo">Jo &amp; Sam</a>')).toBe('Jo & Sam');
+  });
+
+  it('credits the author the way they asked, and drops links that are not web links', () => {
+    const credit = creditFor({ kind: 'words', key: 'dog', script: 'dog' }, 'us', {
+      title: 'File:En-us-dog.ogg',
+      url: 'https://upload.wikimedia.org/x.ogg',
+      descriptionUrl: 'javascript:alert(1)',
+      licenceUrl: 'https://creativecommons.org/licenses/by/3.0',
+      artist: 'Jo',
+      attribution: 'Recorded by <b>Jo</b> for Wiktionary',
+    });
+    expect(credit.author).toBe('Recorded by Jo for Wiktionary');
+    expect(credit.sourceUrl).toBe('');
+    expect(credit.licenceUrl).toBe('https://creativecommons.org/licenses/by/3.0');
   });
 
   it('maps Commons answers back to the title asked for, and skips missing files', () => {
