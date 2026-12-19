@@ -76,7 +76,7 @@ export function stageFinished(stage: number, completed: Record<string, unknown>,
   return nextStep(stage, completed, storiesRead).kind === 'all-done';
 }
 
-export const LAST_STAGE = 5;
+export const LAST_STAGE = 6;
 
 /** Choices offered in a tricky word game: the word and two others the child has seen. */
 export function trickyChoices(word: TrickyWord, lesson: Lesson): string[] {

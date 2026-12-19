@@ -23,12 +23,13 @@ const UK: Record<string, string> = {
   ch: 'tʃ', sh: 'ʃ', th: 'θ', th_voiced: 'ð', ng: 'ŋ',
   ai: 'eɪ', ee: 'iː', igh: 'aɪ', oa: 'əʊ', oo: 'uː', oo_short: 'ʊ', ar: 'ɑː', or: 'ɔː',
   ur: 'ɜː', ow: 'aʊ', oi: 'ɔɪ', ear: 'ɪə', air: 'eə', ure: 'ʊə', er: 'ə', yoo: 'juː',
+  ing: 'ɪŋ', es: 'ɪz', ed_id: 'ɪd', est: 'ɪst', ful: 'fʊl', less: 'ləs', ly: 'li', ness: 'nəs',
 }; // prettier-ignore
 
 const US: Record<string, string> = {
   ...UK,
   e: 'ɛ', o: 'ɑ', ee: 'i', oa: 'oʊ', oo: 'u', ar: 'ɑɹ', or: 'ɔɹ',
-  ur: 'ɝ', ear: 'ɪɹ', air: 'ɛɹ', ure: 'ʊɹ', er: 'ɚ', yoo: 'ju',
+  ur: 'ɝ', ear: 'ɪɹ', air: 'ɛɹ', ure: 'ʊɹ', er: 'ɚ', yoo: 'ju', ful: 'fəl',
 }; // prettier-ignore
 
 export const SOUND_IPA: Record<Accent, Record<string, string>> = { uk: UK, us: US };

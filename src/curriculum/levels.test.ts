@@ -3,9 +3,9 @@ import { canDecode, levelOf, levels, taughtThrough, track } from './index';
 import { LEVEL_PLAN, withChallenges } from './levels';
 
 describe('levels', () => {
-  it('has 24 levels, 13 to play and 11 coming soon', () => {
+  it('has 24 levels, 16 to play and 8 coming soon', () => {
     expect(levels).toHaveLength(24);
-    expect(levels.filter((l) => !l.comingSoon)).toHaveLength(13);
+    expect(levels.filter((l) => !l.comingSoon)).toHaveLength(16);
     expect(levels.map((l) => l.number)).toEqual(Array.from({ length: 24 }, (_, i) => i + 1));
     expect(new Set(levels.map((l) => l.id)).size).toBe(24);
   });
@@ -38,6 +38,8 @@ describe('levels', () => {
   it('finds the level of a lesson or story', () => {
     expect(levelOf({ lessonId: '1-1' })?.name).toBe('First Sound Forest');
     expect(levelOf({ storyId: 'story-5' })?.name).toBe('Starlight Peak');
+    expect(levelOf({ storyId: 'story-6' })?.name).toBe('Market Square');
+    expect(levelOf({ lessonId: '6-1' })?.name).toBe('Harbour Town');
   });
 
   it('refuses a plan that does not match the lessons', () => {

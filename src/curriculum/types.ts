@@ -84,7 +84,7 @@ export interface Story {
   pages: StoryPage[];
 }
 
-export type LandId = 'whisper-beach' | 'first-sound-forest' | 'echo-hills' | 'rainbow-river' | 'windy-cliffs' | 'singing-mountain';
+export type LandId = 'whisper-beach' | 'first-sound-forest' | 'echo-hills' | 'rainbow-river' | 'windy-cliffs' | 'singing-mountain' | 'harbour-town';
 
 export interface Stage {
   index: number;

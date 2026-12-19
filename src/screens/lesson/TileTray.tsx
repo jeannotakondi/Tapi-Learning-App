@@ -8,16 +8,18 @@ export interface TrayTile extends Tile {
 }
 
 // Spots in the tray (percent of width/height) with a small tilt, so tiles look
-// scattered but never overlap. Enough room for the longest stage 5 words.
+// scattered. They sit on a 3 by 3 grid, far enough apart that even a wide tile
+// (like "ing") never covers another, with room for the longest words (up to 9 tiles).
 const SPOTS = [
-  { x: 8, y: 12, r: -7 },
-  { x: 58, y: 8, r: 5 },
-  { x: 33, y: 52, r: 4 },
-  { x: 72, y: 54, r: -5 },
-  { x: 4, y: 58, r: 6 },
-  { x: 40, y: 10, r: -3 },
-  { x: 20, y: 34, r: 3 },
-  { x: 62, y: 32, r: -6 },
+  { x: 6, y: 3, r: -4 },
+  { x: 38, y: 3, r: 3 },
+  { x: 68, y: 3, r: -3 },
+  { x: 4, y: 36, r: 4 },
+  { x: 36, y: 36, r: -3 },
+  { x: 68, y: 36, r: 4 },
+  { x: 8, y: 69, r: 3 },
+  { x: 38, y: 69, r: -4 },
+  { x: 68, y: 69, r: 3 },
 ];
 
 /** Same tiles always land in the same spots for a word, so replaying feels familiar. */
@@ -98,7 +100,7 @@ export function TileTray({ wordId, tiles, targetRef, disabled, onPickUp, onDrop,
   };
 
   return (
-    <div className="relative mt-1 h-64 w-full overflow-hidden rounded-xl bg-surface-container-low/70" role="group" aria-label="Sound tiles">
+    <div className="relative mt-1 h-72 w-full overflow-hidden rounded-xl bg-surface-container-low/70" role="group" aria-label="Sound tiles">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-surface-container-highest/20" />
       {tiles.map((tile, i) => {
         if (tile.placed) return null;

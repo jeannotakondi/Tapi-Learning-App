@@ -2,6 +2,16 @@
 
 Newest first. Each entry says what changed, why, and what went wrong along the way. Commit hashes are on `claude/optimistic-cerf-rhi6hi` unless noted.
 
+## 19 December 2026: levels 14 to 16 (Stage 6, word endings)
+
+- New Stage 6, "Word endings", for about ages 6 to 7 (Year 2 spelling in England's National Curriculum): 10 lessons in `src/curriculum/english/stage6.ts`, levels 14 (Harbour Town), 15 (Lighthouse Point) and 16 (Market Square), plus 2 challenge rounds and a story, "Market day".
+- How it plays: the child builds a word they can already read, sound by sound, then adds the ending as one tile (j-u-m-p + ing). New ending tiles: ing, es, ed (said three ways: played, jumped, melted), est, ful, less, ly, ness. The -er lesson reuses the er tile from "ladder". The first short forms (can't, don't, it's, I'm) come in as tricky words.
+- Every Stage 6 word is spelled the same in UK and US English. Endings that change the base word (hopping, making) and different UK/US spellings are left for later stages.
+- The parents' stage controls now go up to Stage 6. The placement game still tops out at Stage 5.
+- Fixed an older bug: sound tiles could overlap in the tray (two of the scatter spots were too close, and tilted tiles overlapped between rows). The tray is now a 3 by 3 grid with a slightly taller tray; checked on iPhone SE and iPhone 13 with no overlaps.
+- Audio: the British voice is complete for Stage 6 (98 clips, about 865 credits; 633 UK recordings). The American Stage 6 audio (98 clips, about 865 credits) needs more ElevenLabs credits; until then American children hear the computer voice on levels 14 to 16.
+- Not yet checked by a teacher: the word lists and the ending sounds. Tests: 67 passed, including the checks that every word only uses what has been taught.
+
 ## 19 December 2026: 24 levels on the map
 
 The product owner asked for at least 20 levels, so parents see enough to keep paying, and chose to aim the app at all children up to age 10.

@@ -11,6 +11,8 @@ const SOUND_HINTS: Record<string, string> = {
   ch: 'ch', sh: 'shhh', th: 'thhh', th_voiced: 'th', ng: 'ng',
   ai: 'ay', ee: 'ee', igh: 'eye', oa: 'oh', oo: 'oo', oo_short: 'u', ar: 'ar', or: 'or',
   ur: 'er', ow: 'ow', oi: 'oy', ear: 'ear', air: 'air', ure: 'ure', er: 'uh', yoo: 'you',
+  // Stage 6 word endings, each said as one chunk
+  ing: 'ing', es: 'iz', ed_id: 'id', est: 'ist', ful: 'ful', less: 'less', ly: 'lee', ness: 'ness',
 }; // prettier-ignore
 
 export const sounds: Record<string, Sound> = Object.fromEntries(Object.entries(SOUND_HINTS).map(([id, ttsHint]) => [id, { id, ttsHint }]));
@@ -94,6 +96,17 @@ const GRAPHEMES: Array<[string, string, string, string?]> = [
   ['o-e', 'oa', 'bone', '🦴'],
   ['u-e', 'yoo', 'cube', '🧊'],
   ['u-e:oo', 'oo', 'flute', '🪈'],
+  // Stage 6: word endings, as one tile each
+  ['ing', 'ing', 'jumping', '🦘'],
+  ['es', 'es', 'foxes', '🦊'],
+  ['ed:t', 't', 'jumped'],
+  ['ed', 'd', 'played', '🧸'],
+  ['ed:ed_id', 'ed_id', 'melted', '🫠'],
+  ['est', 'est', 'quickest', '🏆'],
+  ['ful', 'ful', 'helpful', '🤝'],
+  ['less', 'less', 'endless', '♾️'],
+  ['ly', 'ly', 'quickly', '💨'],
+  ['ness', 'ness', 'darkness', '🌑'],
 ];
 
 export const graphemes: Record<string, Grapheme> = Object.fromEntries(

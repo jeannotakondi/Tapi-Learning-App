@@ -8,8 +8,8 @@ const tileLessons = lessons.filter((l) => l.stage > 0);
 const words = tileLessons.filter((l) => !l.challenge).flatMap((l) => l.words);
 
 describe('English track', () => {
-  it('has six stages numbered 0 to 5, each with lessons', () => {
-    expect(track.stages.map((s) => s.index)).toEqual([0, 1, 2, 3, 4, 5]);
+  it('has seven stages numbered 0 to 6, each with lessons', () => {
+    expect(track.stages.map((s) => s.index)).toEqual([0, 1, 2, 3, 4, 5, 6]);
     for (const stage of track.stages) expect(stage.lessons.length, `stage ${stage.index}`).toBeGreaterThan(0);
   });
 

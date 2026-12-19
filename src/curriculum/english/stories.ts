@@ -35,6 +35,12 @@ export const storyWords: Word[] = [
   w('came', 'c a-e m'),
   w('thank', 'th a n k'),
   w('away', 'a w ay'),
+  // Stage 6: Market day
+  w('market', 'm ar k e t'),
+  w('selling', 's e ll ing'),
+  w('buns', 'b u n s'),
+  w('him', 'h i m'),
+  w('rest', 'r e s t'),
 ];
 
 export const stories: Story[] = [
@@ -98,6 +104,19 @@ export const stories: Story[] = [
       { text: 'The boy gave a shout.', picture: '📣' },
       { text: 'A bird came and the kite came down with it.', picture: '🐦' },
       { text: 'The boy said thank you to the bird.', picture: '👦' },
+    ],
+  },
+  {
+    id: 'story-6',
+    stage: 6,
+    title: 'Market day',
+    pages: [
+      { text: 'It was market day.', picture: '🧺' },
+      { text: 'A man was selling fish and buns.', picture: '🐟' },
+      { text: 'A girl jumped up and helped him with the boxes.', picture: '📦' },
+      { text: 'Then it rained and the fish got wet.', picture: '🌧️' },
+      { text: 'The girl said, we can rest in the tent.', picture: '⛺' },
+      { text: 'They sat and had the softest buns with jam.', picture: '🍞' },
     ],
   },
 ];
