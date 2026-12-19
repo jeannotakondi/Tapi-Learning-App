@@ -2,6 +2,18 @@
 
 Newest first. Each entry says what changed, why, and what went wrong along the way. Commit hashes are on `claude/optimistic-cerf-rhi6hi` unless noted.
 
+## 19 December 2026: 24 levels on the map
+
+The product owner asked for at least 20 levels, so parents see enough to keep paying, and chose to aim the app at all children up to age 10.
+
+- The map now shows 24 levels (islands) instead of 6 stages. Stages are still the teaching order behind them: placement, the grown-ups' stage controls and progress work as before.
+- Levels 1 to 13 are playable. They split today's 42 lessons into islands of 2 to 4 lessons (`src/curriculum/levels.ts`, `LEVEL_PLAN`).
+- Levels without a story now end with a challenge round: up to 6 words from that level's lessons, nothing new to learn, shown with a trophy. That's 6 new challenge rounds. Listening levels (1 and 2) have none.
+- Levels 14 to 24 (Harbour Town to Summit, for about ages 6 to 10) show on the map as "Coming soon". Their content isn't written yet: word endings and short forms, then beginnings and longer words, then harder endings, silent letters and story questions, with separate UK and US spellings.
+- The 18 new island names were recorded in both voices (about 410 credits). 535 recordings per accent.
+- Children already partway through a stage will meet that stage's new challenge rounds before its story.
+- Tests: 67 passed, including new level tests (24 levels, every lesson in exactly one level, stories on each stage's last level, challenge words only use what's been taught).
+
 ## 19 December 2026: listening feedback on sounds and blending
 
 The product owner listened and reported: "n" and "p" weren't good, and letters "broke" when pronounced (gaps between tiles, sounds cut off, and the voice changing mid-word).

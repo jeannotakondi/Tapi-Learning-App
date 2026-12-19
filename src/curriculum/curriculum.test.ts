@@ -4,7 +4,8 @@ import { allLessons, allStories, canDecode, isSplit, lexicon, spell, storyTokens
 
 const lessons = allLessons();
 const tileLessons = lessons.filter((l) => l.stage > 0);
-const words = tileLessons.flatMap((l) => l.words);
+// Challenge rounds repeat their level's words, so word checks look at the teaching lessons only.
+const words = tileLessons.filter((l) => !l.challenge).flatMap((l) => l.words);
 
 describe('English track', () => {
   it('has six stages numbered 0 to 5, each with lessons', () => {

@@ -3,6 +3,7 @@ import { stage1Lessons, stage2Lessons, stage3Lessons, stage4Lessons, stage5Lesso
 import { graphemes, sounds } from './sounds';
 import { stage0Lessons } from './stage0';
 import { stories } from './stories';
+import { withChallenges } from '../levels';
 
 const storyFor = (stage: number) => stories.find((s) => s.stage === stage);
 
@@ -15,5 +16,8 @@ const stages: Stage[] = [
   { index: 5, land: 'singing-mountain', title: 'Other spellings', source: 'Letters and Sounds, Phase 5', lessons: stage5Lessons },
 ].map((stage) => ({ ...stage, ...(storyFor(stage.index) ? { story: storyFor(stage.index) } : {}) })) as Stage[];
 
+/** Each stage's lessons, with a challenge round at the end of every level that has no story. */
+const stagesWithChallenges = withChallenges(stages);
+
 /** British English track, following the order of Letters and Sounds (DfES, 2007). */
-export const english: Track = { sounds, graphemes, stages };
+export const english: Track = { sounds, graphemes, stages: stagesWithChallenges };

@@ -68,6 +68,8 @@ export interface Lesson {
   words: Word[];
   tricky: TrickyWord[];
   activities: ListeningActivity[];
+  /** A review round at the end of a level: words from its lessons, nothing new. */
+  challenge?: boolean;
 }
 
 export interface StoryPage {

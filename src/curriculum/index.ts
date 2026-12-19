@@ -1,6 +1,7 @@
 import { parseGraphemeKey } from './build';
 import { english } from './english';
 import { stories, storyWords } from './english/stories';
+import { buildLevels, LEVEL_PLAN, type Level, levelId } from './levels';
 import type { Lesson, Story, Word } from './types';
 
 export * from './types';
@@ -9,14 +10,19 @@ export { storyTokens } from './english/stories';
 
 export const track = english;
 
-export const LAND_NAMES: Record<string, string> = {
-  'whisper-beach': 'Whisper Beach',
-  'first-sound-forest': 'First Sound Forest',
-  'echo-hills': 'Echo Hills',
-  'rainbow-river': 'Rainbow River',
-  'windy-cliffs': 'Windy Cliffs',
-  'singing-mountain': 'Singing Mountain',
-};
+export type { Level } from './levels';
+export { LEVEL_PLAN } from './levels';
+
+/** The map's 24 levels. */
+export const levels: Level[] = buildLevels(track.stages);
+
+/** The level a lesson or story belongs to. */
+export function levelOf(item: { lessonId?: string; storyId?: string }): Level | undefined {
+  return levels.find((l) => (item.lessonId && l.lessons.some((x) => x.id === item.lessonId)) || (item.storyId && l.story?.id === item.storyId));
+}
+
+/** Island names, keyed by id: the six original lands (also level ids) and every level. */
+export const LAND_NAMES: Record<string, string> = Object.fromEntries(LEVEL_PLAN.map((p) => [levelId(p.name), p.name]));
 
 export function allLessons(): Lesson[] {
   return track.stages.flatMap((stage) => stage.lessons);

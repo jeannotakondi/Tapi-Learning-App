@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findLesson, lexicon } from '../curriculum';
+import { findLesson, lexicon, track } from '../curriculum';
 import { lessonItems, nextLessonInStage, nextStep, soundsNeedingReview, trickyChoices, wordsForLesson } from './lessonPlan';
 import { placeTile, startRound, starsForLesson, starsForWord } from './wordRound';
 
@@ -94,7 +94,10 @@ describe('lesson items', () => {
 describe('next step on the map', () => {
   it('is the first unfinished lesson, then the story, then done', () => {
     expect(nextLessonInStage(1, {})?.id).toBe('1-1');
-    const allDone = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`1-${i + 1}`, {}]));
+    const tenLessons = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`1-${i + 1}`, {}]));
+    // Stage 1's first two levels end with a challenge round, which comes before the story.
+    expect(nextStep(1, tenLessons, {})).toEqual({ kind: 'lesson', lesson: expect.objectContaining({ id: '1-c3', challenge: true }) });
+    const allDone = Object.fromEntries(track.stages[1].lessons.map((l) => [l.id, {}]));
     expect(nextStep(1, allDone, {})).toEqual({ kind: 'story', storyId: 'story-1' });
     expect(nextStep(1, allDone, { 'story-1': 'x' }).kind).toBe('all-done');
   });
