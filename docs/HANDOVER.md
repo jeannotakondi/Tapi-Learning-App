@@ -100,6 +100,13 @@ npm run build && npx wrangler@4.173.1 deploy --assets dist --name tapi-learning-
 
   On your own computer, run `npx wrangler@4.173.1 login` first. A workers.dev address is public, so anyone with the link can open the app. Cloudflare recommends its newer `cf` CLI, but `cf` needs Vite 7 and Tapi is on Vite 5 (see KNOWN-ISSUES).
 
+Deploying (from 19 December 2026): the Worker is meant to be connected to this repository with Cloudflare Workers Builds, so every push deploys. Settings, in the Cloudflare dashboard under Workers & Pages, tapi-learning-app, Settings, Builds:
+
+- Repository `jeannotakondi/tapi-learning-app`, branch `claude/optimistic-cerf-rhi6hi` (change to `main` once it exists).
+- Build command `npm run build`. Deploy command `npx wrangler@4.173.1 deploy --assets dist --name tapi-learning-app --compatibility-date 2026-12-14`. Root directory `/`.
+
+Deploying from a Claude cloud session doesn't work: its network proxy replaces Cloudflare's one-time upload pass with the API token, so the file upload is refused (401).
+
 Suggested setup: create `main` from the reviewed branch and make it the default, protect it, add a GitHub Actions workflow that runs `npm ci`, `npm test` and `npm run build` on every pull request, then decide how to deploy. Cloudflare Workers static assets or Cloudflare Pages would both suit a static PWA.
 
 ## Your first week
