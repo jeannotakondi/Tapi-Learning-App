@@ -2,6 +2,16 @@
 
 Newest first. Each entry says what changed, why, and what went wrong along the way. Commit hashes are on `claude/optimistic-cerf-rhi6hi` unless noted.
 
+## 19 December 2026: full ElevenLabs run (free plan, for testing)
+
+- The product owner added an ElevenLabs API key (Text to Speech access) as a network secret in the cloud environment, and chose to generate on the free plan for testing.
+- A first real run on the British "t" left 0.3 s of breath ("t-hhh"). Fixed by capping t, p and k at 150 ms after the hiss starts, and by measuring after levelling the volume.
+- Full run: 1,034 clips for both accents, about 7,800 credits. 989 went in as generated, 9 had the "uh" cut off, 30 voiced sounds (15 per accent) are waiting for a person, and 6 failed: British p and x, and American t, p, k and x came out silent.
+- Cause: the pop that opens p, k and x has some low-frequency energy, and the threshold had been tuned on unlevelled audio, so the cut landed 10 ms in. Fixed: the voice must be clearly loud (above -26 dB once levelled) or louder than the hiss, last 20 ms, and start after the first 30 ms. Tested on the real p and x takes.
+- All ten voiceless sounds were redone in both accents with the fix (about 190 credits). The cut ones now last 0.13 to 0.21 s; the hissy ones (s, sh, f, th, ch, x) about 0.5 s.
+- Result: 502 recordings per accent in the app: every sound, word, Tapi line and story page except the 15 voiced sounds per accent. Blends are built by the app from the sounds.
+- Not yet done: nobody has listened to the full set. The automatic check only looks for an "uh" after voiceless sounds. Everything was made on the free plan, so it must be made again on a paid plan before release.
+
 ## 19 December 2026: ElevenLabs test and generator
 
 - Researched ElevenLabs. From its own pricing page: Starter is $6 a month for 30,000 credits and Creator is $22 for 121,000. Text to speech on Eleven v4 costs 1 credit per character. Several review sites say commercial use starts at Starter; that hasn't been confirmed on ElevenLabs' own help pages.

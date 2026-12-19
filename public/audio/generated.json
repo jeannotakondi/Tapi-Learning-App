@@ -68,7 +68,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:21:02.207Z"
+    "generatedAt": "2026-12-19T16:35:00.827Z"
   },
   "uk/sounds/d": {
     "accent": "uk",
@@ -138,8 +138,8 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:20:43.975Z"
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:55.881Z"
   },
   "uk/sounds/g": {
     "accent": "uk",
@@ -161,8 +161,8 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:20:39.629Z"
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:53.390Z"
   },
   "uk/sounds/i": {
     "accent": "uk",
@@ -209,7 +209,7 @@
     "takes": 3,
     "take": 1,
     "status": "trimmed",
-    "generatedAt": "2026-12-19T16:20:32.242Z"
+    "generatedAt": "2026-12-19T16:34:51.013Z"
   },
   "uk/sounds/kw": {
     "accent": "uk",
@@ -350,6 +350,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:21:31.030Z"
   },
+  "uk/sounds/p": {
+    "accent": "uk",
+    "kind": "sounds",
+    "key": "p",
+    "text": "/p/",
+    "voice": "Alice (British)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "trimmed",
+    "generatedAt": "2026-12-19T16:34:48.505Z"
+  },
   "uk/sounds/r": {
     "accent": "uk",
     "kind": "sounds",
@@ -371,7 +383,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:20:13.138Z"
+    "generatedAt": "2026-12-19T16:34:43.423Z"
   },
   "uk/sounds/sh": {
     "accent": "uk",
@@ -383,7 +395,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:21:04.630Z"
+    "generatedAt": "2026-12-19T16:35:03.524Z"
   },
   "uk/sounds/t": {
     "accent": "uk",
@@ -395,7 +407,7 @@
     "takes": 3,
     "take": 1,
     "status": "trimmed",
-    "generatedAt": "2026-12-19T16:20:17.171Z"
+    "generatedAt": "2026-12-19T16:34:46.030Z"
   },
   "uk/sounds/th": {
     "accent": "uk",
@@ -407,7 +419,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:21:07.678Z"
+    "generatedAt": "2026-12-19T16:35:06.054Z"
   },
   "uk/sounds/th_voiced": {
     "accent": "uk",
@@ -477,6 +489,18 @@
     "takes": 3,
     "status": "needs-listening",
     "generatedAt": "2026-12-19T16:20:51.626Z"
+  },
+  "uk/sounds/x": {
+    "accent": "uk",
+    "kind": "sounds",
+    "key": "x",
+    "text": "/ks/",
+    "voice": "Alice (British)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:58.409Z"
   },
   "uk/sounds/y": {
     "accent": "uk",
@@ -6233,7 +6257,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:28:08.147Z"
+    "generatedAt": "2026-12-19T16:35:25.332Z"
   },
   "us/sounds/d": {
     "accent": "us",
@@ -6303,8 +6327,8 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:27:50.491Z"
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:35:20.319Z"
   },
   "us/sounds/g": {
     "accent": "us",
@@ -6327,7 +6351,7 @@
     "takes": 3,
     "take": 1,
     "status": "trimmed",
-    "generatedAt": "2026-12-19T16:27:46.286Z"
+    "generatedAt": "2026-12-19T16:35:17.731Z"
   },
   "us/sounds/i": {
     "accent": "us",
@@ -6363,6 +6387,18 @@
     "takes": 3,
     "status": "needs-listening",
     "generatedAt": "2026-12-19T16:27:54.552Z"
+  },
+  "us/sounds/k": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "k",
+    "text": "/k/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "trimmed",
+    "generatedAt": "2026-12-19T16:35:15.452Z"
   },
   "us/sounds/kw": {
     "accent": "us",
@@ -6503,6 +6539,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:28:36.541Z"
   },
+  "us/sounds/p": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "p",
+    "text": "/p/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "trimmed",
+    "generatedAt": "2026-12-19T16:35:13.117Z"
+  },
   "us/sounds/r": {
     "accent": "us",
     "kind": "sounds",
@@ -6523,8 +6571,8 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:27:21.447Z"
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:35:08.623Z"
   },
   "us/sounds/sh": {
     "accent": "us",
@@ -6535,8 +6583,20 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:35:27.995Z"
+  },
+  "us/sounds/t": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "t",
+    "text": "/t/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
     "status": "trimmed",
-    "generatedAt": "2026-12-19T16:28:10.775Z"
+    "generatedAt": "2026-12-19T16:35:10.912Z"
   },
   "us/sounds/th": {
     "accent": "us",
@@ -6546,9 +6606,9 @@
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:28:13.290Z"
+    "take": 2,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:35:31.073Z"
   },
   "us/sounds/th_voiced": {
     "accent": "us",
@@ -6619,6 +6679,18 @@
     "status": "needs-listening",
     "generatedAt": "2026-12-19T16:27:58.343Z"
   },
+  "us/sounds/x": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "x",
+    "text": "/ks/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:35:22.916Z"
+  },
   "us/sounds/y": {
     "accent": "us",
     "kind": "sounds",
@@ -6653,6 +6725,822 @@
     "status": "needs-listening",
     "generatedAt": "2026-12-19T16:28:03.900Z"
   },
+  "us/stories/story-1-p1": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-1-p1",
+    "text": "The cat sat on a mat.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:00.801Z"
+  },
+  "us/stories/story-1-p2": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-1-p2",
+    "text": "A big dog ran to the cat.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:01.760Z"
+  },
+  "us/stories/story-1-p3": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-1-p3",
+    "text": "The cat got up on a log.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:02.578Z"
+  },
+  "us/stories/story-1-p4": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-1-p4",
+    "text": "The dog sat in the mud.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:03.488Z"
+  },
+  "us/stories/story-1-p5": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-1-p5",
+    "text": "The cat and the dog nap in the sun.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:04.540Z"
+  },
+  "us/stories/story-1-title": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-1-title",
+    "text": "The cat and the dog",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:59.910Z"
+  },
+  "us/stories/story-2-p1": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-2-p1",
+    "text": "A man had a red ship.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:06.210Z"
+  },
+  "us/stories/story-2-p2": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-2-p2",
+    "text": "He had a big dog.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:07.223Z"
+  },
+  "us/stories/story-2-p3": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-2-p3",
+    "text": "The ship hit a rock and the dog fell in.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:08.471Z"
+  },
+  "us/stories/story-2-p4": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-2-p4",
+    "text": "Six fish got the dog to the ship.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:09.631Z"
+  },
+  "us/stories/story-2-p5": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-2-p5",
+    "text": "The man had a quick chat with the fish.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:11.234Z"
+  },
+  "us/stories/story-2-title": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-2-title",
+    "text": "The ship and the fish",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:05.386Z"
+  },
+  "us/stories/story-3-p1": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-3-p1",
+    "text": "It was night on the farm.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:12.889Z"
+  },
+  "us/stories/story-3-p2": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-3-p2",
+    "text": "The moon was high and the owl was up.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:14.021Z"
+  },
+  "us/stories/story-3-p3": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-3-p3",
+    "text": "The cow and the goat are in the barn.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:15.106Z"
+  },
+  "us/stories/story-3-p4": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-3-p4",
+    "text": "The pig was in the mud.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:16.006Z"
+  },
+  "us/stories/story-3-p5": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-3-p5",
+    "text": "Then they all had a good night.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:16.915Z"
+  },
+  "us/stories/story-3-title": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-3-title",
+    "text": "Night on the farm",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:11.988Z"
+  },
+  "us/stories/story-4-p1": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-4-p1",
+    "text": "A little frog had a red drum.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:18.834Z"
+  },
+  "us/stories/story-4-p2": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-4-p2",
+    "text": "The frog went to the pond.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:19.641Z"
+  },
+  "us/stories/story-4-p3": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-4-p3",
+    "text": "Bang! The fish and the ducks swam up.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:20.966Z"
+  },
+  "us/stories/story-4-p4": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-4-p4",
+    "text": "Stop the drum! said the crab.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:21.986Z"
+  },
+  "us/stories/story-4-p5": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-4-p5",
+    "text": "The frog felt sad. Then the crab had a plan.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:23.327Z"
+  },
+  "us/stories/story-4-p6": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-4-p6",
+    "text": "They all sang and the frog was glad.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:24.579Z"
+  },
+  "us/stories/story-4-title": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-4-title",
+    "text": "The frog and the drum",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:17.872Z"
+  },
+  "us/stories/story-5-p1": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-5-p1",
+    "text": "A boy had a blue kite.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:26.409Z"
+  },
+  "us/stories/story-5-p2": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-5-p2",
+    "text": "One day the wind took the kite away.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:27.549Z"
+  },
+  "us/stories/story-5-p3": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-5-p3",
+    "text": "It flew high in the clouds.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:28.556Z"
+  },
+  "us/stories/story-5-p4": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-5-p4",
+    "text": "The boy gave a shout.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:29.927Z"
+  },
+  "us/stories/story-5-p5": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-5-p5",
+    "text": "A bird came and the kite came down with it.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:31.067Z"
+  },
+  "us/stories/story-5-p6": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-5-p6",
+    "text": "The boy said thank you to the bird.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:32.135Z"
+  },
+  "us/stories/story-5-title": {
+    "accent": "us",
+    "kind": "stories",
+    "key": "story-5-title",
+    "text": "The boy and the kite",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:34:25.386Z"
+  },
+  "us/tapi/all-done": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "all-done",
+    "text": "You have been to every island. You can play any lesson again!",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:51.501Z"
+  },
+  "us/tapi/blend-question": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "blend-question",
+    "text": "Listen to the sounds. Which one is it?",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:43.422Z"
+  },
+  "us/tapi/build-word": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "build-word",
+    "text": "Can you build it? Drag the sounds.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:35.926Z"
+  },
+  "us/tapi/claps-question": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "claps-question",
+    "text": "Clap the beats. How many claps?",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:41.235Z"
+  },
+  "us/tapi/clusters": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "clusters",
+    "text": "Listen carefully. Some sounds sit side by side. Can you hear them both?",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:34.084Z"
+  },
+  "us/tapi/find-word": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "find-word",
+    "text": "Can you find this word?",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:39.221Z"
+  },
+  "us/tapi/first-sound-question": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "first-sound-question",
+    "text": "Which one starts with this sound?",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:42.270Z"
+  },
+  "us/tapi/goodbye": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "goodbye",
+    "text": "Bye bye! See you soon.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:50.103Z"
+  },
+  "us/tapi/hello": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "hello",
+    "text": "Hi! I am Tapi. Touch your picture to play!",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:29.413Z"
+  },
+  "us/tapi/land-echo-hills": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "land-echo-hills",
+    "text": "Echo Hills",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:56.393Z"
+  },
+  "us/tapi/land-first-sound-forest": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "land-first-sound-forest",
+    "text": "First Sound Forest",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:55.704Z"
+  },
+  "us/tapi/land-rainbow-river": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "land-rainbow-river",
+    "text": "Rainbow River",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:57.160Z"
+  },
+  "us/tapi/land-singing-mountain": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "land-singing-mountain",
+    "text": "Singing Mountain",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:58.747Z"
+  },
+  "us/tapi/land-whisper-beach": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "land-whisper-beach",
+    "text": "Whisper Beach",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:54.891Z"
+  },
+  "us/tapi/land-windy-cliffs": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "land-windy-cliffs",
+    "text": "Windy Cliffs",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:58.045Z"
+  },
+  "us/tapi/lesson-done": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "lesson-done",
+    "text": "Brilliant! One more sound has come back to my island.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:46.919Z"
+  },
+  "us/tapi/like-in": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "like-in",
+    "text": "Like in…",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:32.432Z"
+  },
+  "us/tapi/listen-again": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "listen-again",
+    "text": "Listen again.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:45.560Z"
+  },
+  "us/tapi/listen-word": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "listen-word",
+    "text": "Listen to this word.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:34.856Z"
+  },
+  "us/tapi/new-sound": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "new-sound",
+    "text": "Here is a new sound. Listen!",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:30.442Z"
+  },
+  "us/tapi/new-spelling": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "new-spelling",
+    "text": "Here is a new way to write a sound you know.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:31.618Z"
+  },
+  "us/tapi/or": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "or",
+    "text": "or",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:44.063Z"
+  },
+  "us/tapi/placement-done": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "placement-done",
+    "text": "Thank you! I know where we can start.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:53.963Z"
+  },
+  "us/tapi/placement-start": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "placement-start",
+    "text": "Let’s play a game so I know where to start.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:52.832Z"
+  },
+  "us/tapi/rhyme-question": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "rhyme-question",
+    "text": "Which one rhymes with…",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:40.140Z"
+  },
+  "us/tapi/story-done": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "story-done",
+    "text": "The end. You read a whole story!",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:49.033Z"
+  },
+  "us/tapi/story-time": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "story-time",
+    "text": "Story time! Tap a word to hear it.",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:47.973Z"
+  },
+  "us/tapi/tricky-intro": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "tricky-intro",
+    "text": "This is a tricky word. You can’t sound it out yet. It says…",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:38.352Z"
+  },
+  "us/tapi/well-done": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "well-done",
+    "text": "You did it!",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:36.669Z"
+  },
+  "us/tapi/who-is-playing": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "who-is-playing",
+    "text": "Who is playing?",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:28.254Z"
+  },
+  "us/tapi/yes": {
+    "accent": "us",
+    "kind": "tapi",
+    "key": "yes",
+    "text": "Yes!",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:44.735Z"
+  },
+  "us/words/a": {
+    "accent": "us",
+    "kind": "words",
+    "key": "a",
+    "text": "a",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:36.466Z"
+  },
+  "us/words/all": {
+    "accent": "us",
+    "kind": "words",
+    "key": "all",
+    "text": "all",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:09.632Z"
+  },
+  "us/words/and": {
+    "accent": "us",
+    "kind": "words",
+    "key": "and",
+    "text": "and",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:37.253Z"
+  },
+  "us/words/are": {
+    "accent": "us",
+    "kind": "words",
+    "key": "are",
+    "text": "are",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:10.200Z"
+  },
+  "us/words/asked": {
+    "accent": "us",
+    "kind": "words",
+    "key": "asked",
+    "text": "asked",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:26.781Z"
+  },
   "us/words/at": {
     "accent": "us",
     "kind": "words",
@@ -6664,6 +7552,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:29:38.421Z"
+  },
+  "us/words/away": {
+    "accent": "us",
+    "kind": "words",
+    "key": "away",
+    "text": "away",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:53.491Z"
   },
   "us/words/bag": {
     "accent": "us",
@@ -6677,6 +7577,42 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:12.171Z"
   },
+  "us/words/bake": {
+    "accent": "us",
+    "kind": "words",
+    "key": "bake",
+    "text": "bake",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:23.692Z"
+  },
+  "us/words/ball": {
+    "accent": "us",
+    "kind": "words",
+    "key": "ball",
+    "text": "ball",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:59.986Z"
+  },
+  "us/words/banana": {
+    "accent": "us",
+    "kind": "words",
+    "key": "banana",
+    "text": "banana",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:57.753Z"
+  },
   "us/words/bang": {
     "accent": "us",
     "kind": "words",
@@ -6688,6 +7624,30 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:52.470Z"
+  },
+  "us/words/barn": {
+    "accent": "us",
+    "kind": "words",
+    "key": "barn",
+    "text": "barn",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:42.158Z"
+  },
+  "us/words/be": {
+    "accent": "us",
+    "kind": "words",
+    "key": "be",
+    "text": "be",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:07.021Z"
   },
   "us/words/beard": {
     "accent": "us",
@@ -6761,6 +7721,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:12.775Z"
   },
+  "us/words/bike": {
+    "accent": "us",
+    "kind": "words",
+    "key": "bike",
+    "text": "bike",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:27.778Z"
+  },
   "us/words/bird": {
     "accent": "us",
     "kind": "words",
@@ -6808,6 +7780,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:21.051Z"
+  },
+  "us/words/bone": {
+    "accent": "us",
+    "kind": "words",
+    "key": "bone",
+    "text": "bone",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:30.997Z"
   },
   "us/words/book": {
     "accent": "us",
@@ -6893,6 +7877,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:10.195Z"
   },
+  "us/words/butterfly": {
+    "accent": "us",
+    "kind": "words",
+    "key": "butterfly",
+    "text": "butterfly",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:59.265Z"
+  },
   "us/words/buzz": {
     "accent": "us",
     "kind": "words",
@@ -6904,6 +7900,42 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:34.117Z"
+  },
+  "us/words/cake": {
+    "accent": "us",
+    "kind": "words",
+    "key": "cake",
+    "text": "cake",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:22.978Z"
+  },
+  "us/words/called": {
+    "accent": "us",
+    "kind": "words",
+    "key": "called",
+    "text": "called",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:25.923Z"
+  },
+  "us/words/came": {
+    "accent": "us",
+    "kind": "words",
+    "key": "came",
+    "text": "came",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:52.032Z"
   },
   "us/words/can": {
     "accent": "us",
@@ -6989,6 +8021,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:25.253Z"
   },
+  "us/words/chat": {
+    "accent": "us",
+    "kind": "words",
+    "key": "chat",
+    "text": "chat",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:40.454Z"
+  },
   "us/words/chew": {
     "accent": "us",
     "kind": "words",
@@ -7000,6 +8044,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:12.472Z"
+  },
+  "us/words/chimney": {
+    "accent": "us",
+    "kind": "words",
+    "key": "chimney",
+    "text": "chimney",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:21.078Z"
   },
   "us/words/chimp": {
     "accent": "us",
@@ -7061,6 +8117,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:51.208Z"
   },
+  "us/words/clouds": {
+    "accent": "us",
+    "kind": "words",
+    "key": "clouds",
+    "text": "clouds",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:50.764Z"
+  },
   "us/words/coat": {
     "accent": "us",
     "kind": "words",
@@ -7084,6 +8152,30 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:19.722Z"
+  },
+  "us/words/come": {
+    "accent": "us",
+    "kind": "words",
+    "key": "come",
+    "text": "come",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:16.050Z"
+  },
+  "us/words/complete": {
+    "accent": "us",
+    "kind": "words",
+    "key": "complete",
+    "text": "complete",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:27.173Z"
   },
   "us/words/cook": {
     "accent": "us",
@@ -7133,6 +8225,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:29:56.744Z"
   },
+  "us/words/could": {
+    "accent": "us",
+    "kind": "words",
+    "key": "could",
+    "text": "could",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:27.437Z"
+  },
   "us/words/cow": {
     "accent": "us",
     "kind": "words",
@@ -7180,6 +8284,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:39.461Z"
+  },
+  "us/words/cube": {
+    "accent": "us",
+    "kind": "words",
+    "key": "cube",
+    "text": "cube",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:32.355Z"
   },
   "us/words/cup": {
     "accent": "us",
@@ -7277,6 +8393,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:42.000Z"
   },
+  "us/words/do": {
+    "accent": "us",
+    "kind": "words",
+    "key": "do",
+    "text": "do",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:14.722Z"
+  },
   "us/words/dog": {
     "accent": "us",
     "kind": "words",
@@ -7312,6 +8440,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:11.082Z"
+  },
+  "us/words/donkey": {
+    "accent": "us",
+    "kind": "words",
+    "key": "donkey",
+    "text": "donkey",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:20.322Z"
   },
   "us/words/down": {
     "accent": "us",
@@ -7360,6 +8500,30 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:36.694Z"
+  },
+  "us/words/duck": {
+    "accent": "us",
+    "kind": "words",
+    "key": "duck",
+    "text": "duck",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:00.683Z"
+  },
+  "us/words/ducks": {
+    "accent": "us",
+    "kind": "words",
+    "key": "ducks",
+    "text": "ducks",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:44.609Z"
   },
   "us/words/ear": {
     "accent": "us",
@@ -8333,6 +9497,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:21.521Z"
   },
+  "us/words/felt": {
+    "accent": "us",
+    "kind": "words",
+    "key": "felt",
+    "text": "felt",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:45.919Z"
+  },
   "us/words/few": {
     "accent": "us",
     "kind": "words",
@@ -8369,6 +9545,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:41.147Z"
   },
+  "us/words/five": {
+    "accent": "us",
+    "kind": "words",
+    "key": "five",
+    "text": "five",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:29.773Z"
+  },
   "us/words/fizz": {
     "accent": "us",
     "kind": "words",
@@ -8393,6 +9581,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:37.370Z"
   },
+  "us/words/flew": {
+    "accent": "us",
+    "kind": "words",
+    "key": "flew",
+    "text": "flew",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:50.060Z"
+  },
   "us/words/float": {
     "accent": "us",
     "kind": "words",
@@ -8404,6 +9604,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:42.904Z"
+  },
+  "us/words/flute": {
+    "accent": "us",
+    "kind": "words",
+    "key": "flute",
+    "text": "flute",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:35.071Z"
   },
   "us/words/food": {
     "accent": "us",
@@ -8477,6 +9689,42 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:15.376Z"
   },
+  "us/words/game": {
+    "accent": "us",
+    "kind": "words",
+    "key": "game",
+    "text": "game",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:25.838Z"
+  },
+  "us/words/gate": {
+    "accent": "us",
+    "kind": "words",
+    "key": "gate",
+    "text": "gate",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:24.399Z"
+  },
+  "us/words/gave": {
+    "accent": "us",
+    "kind": "words",
+    "key": "gave",
+    "text": "gave",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:51.455Z"
+  },
   "us/words/get": {
     "accent": "us",
     "kind": "words",
@@ -8501,6 +9749,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:00.739Z"
   },
+  "us/words/glad": {
+    "accent": "us",
+    "kind": "words",
+    "key": "glad",
+    "text": "glad",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:48.049Z"
+  },
   "us/words/glue": {
     "accent": "us",
     "kind": "words",
@@ -8513,6 +9773,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:04.134Z"
   },
+  "us/words/go": {
+    "accent": "us",
+    "kind": "words",
+    "key": "go",
+    "text": "go",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:03.288Z"
+  },
   "us/words/goat": {
     "accent": "us",
     "kind": "words",
@@ -8524,6 +9796,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:02.779Z"
+  },
+  "us/words/good": {
+    "accent": "us",
+    "kind": "words",
+    "key": "good",
+    "text": "good",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:42.757Z"
   },
   "us/words/got": {
     "accent": "us",
@@ -8548,6 +9832,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:13.190Z"
+  },
+  "us/words/had": {
+    "accent": "us",
+    "kind": "words",
+    "key": "had",
+    "text": "had",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:38.623Z"
   },
   "us/words/hair": {
     "accent": "us",
@@ -8609,6 +9905,30 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:17.947Z"
   },
+  "us/words/have": {
+    "accent": "us",
+    "kind": "words",
+    "key": "have",
+    "text": "have",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:12.835Z"
+  },
+  "us/words/he": {
+    "accent": "us",
+    "kind": "words",
+    "key": "he",
+    "text": "he",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:04.550Z"
+  },
   "us/words/hear": {
     "accent": "us",
     "kind": "words",
@@ -8632,6 +9952,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:44.204Z"
+  },
+  "us/words/her": {
+    "accent": "us",
+    "kind": "words",
+    "key": "her",
+    "text": "her",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:11.494Z"
   },
   "us/words/high": {
     "accent": "us",
@@ -8657,6 +9989,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:18.946Z"
   },
+  "us/words/hit": {
+    "accent": "us",
+    "kind": "words",
+    "key": "hit",
+    "text": "hit",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:39.224Z"
+  },
   "us/words/hoe": {
     "accent": "us",
     "kind": "words",
@@ -8668,6 +10012,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:16.437Z"
+  },
+  "us/words/home": {
+    "accent": "us",
+    "kind": "words",
+    "key": "home",
+    "text": "home",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:30.356Z"
   },
   "us/words/horn": {
     "accent": "us",
@@ -8693,6 +10049,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:11.472Z"
   },
+  "us/words/house": {
+    "accent": "us",
+    "kind": "words",
+    "key": "house",
+    "text": "house",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:55.641Z"
+  },
   "us/words/hug": {
     "accent": "us",
     "kind": "words",
@@ -8716,6 +10084,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:16.077Z"
+  },
+  "us/words/i": {
+    "accent": "us",
+    "kind": "words",
+    "key": "i",
+    "text": "I",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:02.654Z"
   },
   "us/words/in": {
     "accent": "us",
@@ -8813,6 +10193,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:31.333Z"
   },
+  "us/words/key": {
+    "accent": "us",
+    "kind": "words",
+    "key": "key",
+    "text": "key",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:19.438Z"
+  },
   "us/words/kick": {
     "accent": "us",
     "kind": "words",
@@ -8872,6 +10264,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:29:58.648Z"
+  },
+  "us/words/kite": {
+    "accent": "us",
+    "kind": "words",
+    "key": "kite",
+    "text": "kite",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:28.511Z"
   },
   "us/words/lamp": {
     "accent": "us",
@@ -8945,6 +10349,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:00.747Z"
   },
+  "us/words/like": {
+    "accent": "us",
+    "kind": "words",
+    "key": "like",
+    "text": "like",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:13.419Z"
+  },
   "us/words/lip": {
     "accent": "us",
     "kind": "words",
@@ -8956,6 +10372,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:15.514Z"
+  },
+  "us/words/little": {
+    "accent": "us",
+    "kind": "words",
+    "key": "little",
+    "text": "little",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:18.263Z"
   },
   "us/words/log": {
     "accent": "us",
@@ -8992,6 +10420,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:08.328Z"
+  },
+  "us/words/looked": {
+    "accent": "us",
+    "kind": "words",
+    "key": "looked",
+    "text": "looked",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:25.273Z"
   },
   "us/words/lunchbox": {
     "accent": "us",
@@ -9040,6 +10480,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:29:48.382Z"
+  },
+  "us/words/me": {
+    "accent": "us",
+    "kind": "words",
+    "key": "me",
+    "text": "me",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:06.427Z"
   },
   "us/words/mess": {
     "accent": "us",
@@ -9101,6 +10553,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:46.150Z"
   },
+  "us/words/mouse": {
+    "accent": "us",
+    "kind": "words",
+    "key": "mouse",
+    "text": "mouse",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:54.900Z"
+  },
   "us/words/mouth": {
     "accent": "us",
     "kind": "words",
@@ -9113,6 +10577,30 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:52.519Z"
   },
+  "us/words/mr": {
+    "accent": "us",
+    "kind": "words",
+    "key": "mr",
+    "text": "Mr",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:23.876Z"
+  },
+  "us/words/mrs": {
+    "accent": "us",
+    "kind": "words",
+    "key": "mrs",
+    "text": "Mrs",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:24.622Z"
+  },
   "us/words/mud": {
     "accent": "us",
     "kind": "words",
@@ -9124,6 +10612,30 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:07.541Z"
+  },
+  "us/words/mule": {
+    "accent": "us",
+    "kind": "words",
+    "key": "mule",
+    "text": "mule",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:33.684Z"
+  },
+  "us/words/my": {
+    "accent": "us",
+    "kind": "words",
+    "key": "my",
+    "text": "my",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:10.805Z"
   },
   "us/words/nail": {
     "accent": "us",
@@ -9197,6 +10709,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:00.030Z"
   },
+  "us/words/no": {
+    "accent": "us",
+    "kind": "words",
+    "key": "no",
+    "text": "no",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:03.941Z"
+  },
   "us/words/off": {
     "accent": "us",
     "kind": "words",
@@ -9208,6 +10732,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:16.908Z"
+  },
+  "us/words/oh": {
+    "accent": "us",
+    "kind": "words",
+    "key": "oh",
+    "text": "oh",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:21.558Z"
   },
   "us/words/oil": {
     "accent": "us",
@@ -9232,6 +10768,30 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:29:54.069Z"
+  },
+  "us/words/one": {
+    "accent": "us",
+    "kind": "words",
+    "key": "one",
+    "text": "one",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:18.997Z"
+  },
+  "us/words/out": {
+    "accent": "us",
+    "kind": "words",
+    "key": "out",
+    "text": "out",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:20.295Z"
   },
   "us/words/owl": {
     "accent": "us",
@@ -9293,6 +10853,30 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:06.864Z"
   },
+  "us/words/pen": {
+    "accent": "us",
+    "kind": "words",
+    "key": "pen",
+    "text": "pen",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:56.338Z"
+  },
+  "us/words/people": {
+    "accent": "us",
+    "kind": "words",
+    "key": "people",
+    "text": "people",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:23.232Z"
+  },
   "us/words/pet": {
     "accent": "us",
     "kind": "words",
@@ -9341,6 +10925,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:29:43.177Z"
   },
+  "us/words/plan": {
+    "accent": "us",
+    "kind": "words",
+    "key": "plan",
+    "text": "plan",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:46.690Z"
+  },
   "us/words/play": {
     "accent": "us",
     "kind": "words",
@@ -9365,6 +10961,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:38.804Z"
   },
+  "us/words/pond": {
+    "accent": "us",
+    "kind": "words",
+    "key": "pond",
+    "text": "pond",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:43.949Z"
+  },
   "us/words/pot": {
     "accent": "us",
     "kind": "words",
@@ -9376,6 +10984,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:29:52.786Z"
+  },
+  "us/words/prune": {
+    "accent": "us",
+    "kind": "words",
+    "key": "prune",
+    "text": "prune",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:35.771Z"
   },
   "us/words/puff": {
     "accent": "us",
@@ -9425,6 +11045,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:35.366Z"
   },
+  "us/words/rabbit": {
+    "accent": "us",
+    "kind": "words",
+    "key": "rabbit",
+    "text": "rabbit",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:56.962Z"
+  },
   "us/words/rain": {
     "accent": "us",
     "kind": "words",
@@ -9436,6 +11068,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:54.541Z"
+  },
+  "us/words/ran": {
+    "accent": "us",
+    "kind": "words",
+    "key": "ran",
+    "text": "ran",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:37.930Z"
   },
   "us/words/rat": {
     "accent": "us",
@@ -9497,6 +11141,42 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:49.802Z"
   },
+  "us/words/rock": {
+    "accent": "us",
+    "kind": "words",
+    "key": "rock",
+    "text": "rock",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:39.833Z"
+  },
+  "us/words/rope": {
+    "accent": "us",
+    "kind": "words",
+    "key": "rope",
+    "text": "rope",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:31.661Z"
+  },
+  "us/words/rude": {
+    "accent": "us",
+    "kind": "words",
+    "key": "rude",
+    "text": "rude",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:34.319Z"
+  },
   "us/words/run": {
     "accent": "us",
     "kind": "words",
@@ -9520,6 +11200,30 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:29:49.599Z"
+  },
+  "us/words/said": {
+    "accent": "us",
+    "kind": "words",
+    "key": "said",
+    "text": "said",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:12.152Z"
+  },
+  "us/words/sang": {
+    "accent": "us",
+    "kind": "words",
+    "key": "sang",
+    "text": "sang",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:47.316Z"
   },
   "us/words/sap": {
     "accent": "us",
@@ -9592,6 +11296,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:58.778Z"
+  },
+  "us/words/she": {
+    "accent": "us",
+    "kind": "words",
+    "key": "she",
+    "text": "she",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:05.183Z"
   },
   "us/words/shed": {
     "accent": "us",
@@ -9725,6 +11441,30 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:29.867Z"
   },
+  "us/words/snake": {
+    "accent": "us",
+    "kind": "words",
+    "key": "snake",
+    "text": "snake",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:25.096Z"
+  },
+  "us/words/so": {
+    "accent": "us",
+    "kind": "words",
+    "key": "so",
+    "text": "so",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:14.066Z"
+  },
   "us/words/soap": {
     "accent": "us",
     "kind": "words",
@@ -9748,6 +11488,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:29:59.355Z"
+  },
+  "us/words/some": {
+    "accent": "us",
+    "kind": "words",
+    "key": "some",
+    "text": "some",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:15.419Z"
   },
   "us/words/song": {
     "accent": "us",
@@ -9820,6 +11572,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:44.835Z"
+  },
+  "us/words/swam": {
+    "accent": "us",
+    "kind": "words",
+    "key": "swam",
+    "text": "swam",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:45.290Z"
   },
   "us/words/sweet": {
     "accent": "us",
@@ -9905,6 +11669,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:29.288Z"
   },
+  "us/words/thank": {
+    "accent": "us",
+    "kind": "words",
+    "key": "thank",
+    "text": "thank",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:52.757Z"
+  },
   "us/words/that": {
     "accent": "us",
     "kind": "words",
@@ -9916,6 +11692,30 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:47.648Z"
+  },
+  "us/words/the": {
+    "accent": "us",
+    "kind": "words",
+    "key": "the",
+    "text": "the",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:01.261Z"
+  },
+  "us/words/their": {
+    "accent": "us",
+    "kind": "words",
+    "key": "their",
+    "text": "their",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:22.204Z"
   },
   "us/words/them": {
     "accent": "us",
@@ -9929,6 +11729,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:49.088Z"
   },
+  "us/words/theme": {
+    "accent": "us",
+    "kind": "words",
+    "key": "theme",
+    "text": "theme",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:26.532Z"
+  },
   "us/words/then": {
     "accent": "us",
     "kind": "words",
@@ -9940,6 +11752,30 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:48.370Z"
+  },
+  "us/words/there": {
+    "accent": "us",
+    "kind": "words",
+    "key": "there",
+    "text": "there",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:17.667Z"
+  },
+  "us/words/they": {
+    "accent": "us",
+    "kind": "words",
+    "key": "they",
+    "text": "they",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:09.001Z"
   },
   "us/words/thick": {
     "accent": "us",
@@ -9989,6 +11825,30 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:53.903Z"
   },
+  "us/words/tiger": {
+    "accent": "us",
+    "kind": "words",
+    "key": "tiger",
+    "text": "tiger",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:58.476Z"
+  },
+  "us/words/time": {
+    "accent": "us",
+    "kind": "words",
+    "key": "time",
+    "text": "time",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:29.103Z"
+  },
   "us/words/tin": {
     "accent": "us",
     "kind": "words",
@@ -10013,6 +11873,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:29:45.787Z"
   },
+  "us/words/to": {
+    "accent": "us",
+    "kind": "words",
+    "key": "to",
+    "text": "to",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:01.997Z"
+  },
   "us/words/toe": {
     "accent": "us",
     "kind": "words",
@@ -10024,6 +11896,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:15.814Z"
+  },
+  "us/words/took": {
+    "accent": "us",
+    "kind": "words",
+    "key": "took",
+    "text": "took",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:49.375Z"
   },
   "us/words/top": {
     "accent": "us",
@@ -10085,6 +11969,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:31:49.934Z"
   },
+  "us/words/tree": {
+    "accent": "us",
+    "kind": "words",
+    "key": "tree",
+    "text": "tree",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:54.175Z"
+  },
   "us/words/treetop": {
     "accent": "us",
     "kind": "words",
@@ -10108,6 +12004,30 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:04.756Z"
+  },
+  "us/words/tube": {
+    "accent": "us",
+    "kind": "words",
+    "key": "tube",
+    "text": "tube",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:33.063Z"
+  },
+  "us/words/turkey": {
+    "accent": "us",
+    "kind": "words",
+    "key": "turkey",
+    "text": "turkey",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:22.403Z"
   },
   "us/words/turn": {
     "accent": "us",
@@ -10169,6 +12089,30 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:56.528Z"
   },
+  "us/words/was": {
+    "accent": "us",
+    "kind": "words",
+    "key": "was",
+    "text": "was",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:07.694Z"
+  },
+  "us/words/we": {
+    "accent": "us",
+    "kind": "words",
+    "key": "we",
+    "text": "we",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:05.835Z"
+  },
   "us/words/web": {
     "accent": "us",
     "kind": "words",
@@ -10180,6 +12124,30 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:26.678Z"
+  },
+  "us/words/went": {
+    "accent": "us",
+    "kind": "words",
+    "key": "went",
+    "text": "went",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:43.357Z"
+  },
+  "us/words/were": {
+    "accent": "us",
+    "kind": "words",
+    "key": "were",
+    "text": "were",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:17.030Z"
   },
   "us/words/wet": {
     "accent": "us",
@@ -10193,6 +12161,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:27.331Z"
   },
+  "us/words/what": {
+    "accent": "us",
+    "kind": "words",
+    "key": "what",
+    "text": "what",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:20.918Z"
+  },
   "us/words/wheel": {
     "accent": "us",
     "kind": "words",
@@ -10204,6 +12184,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:32:08.970Z"
+  },
+  "us/words/when": {
+    "accent": "us",
+    "kind": "words",
+    "key": "when",
+    "text": "when",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:19.643Z"
   },
   "us/words/which": {
     "accent": "us",
@@ -10253,6 +12245,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:27.968Z"
   },
+  "us/words/wind": {
+    "accent": "us",
+    "kind": "words",
+    "key": "wind",
+    "text": "wind",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:48.769Z"
+  },
   "us/words/windmill": {
     "accent": "us",
     "kind": "words",
@@ -10277,6 +12281,18 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:53.882Z"
   },
+  "us/words/with": {
+    "accent": "us",
+    "kind": "words",
+    "key": "with",
+    "text": "with",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:32:41.181Z"
+  },
   "us/words/yell": {
     "accent": "us",
     "kind": "words",
@@ -10300,6 +12316,18 @@
     "take": 1,
     "status": "ready",
     "generatedAt": "2026-12-19T16:30:31.095Z"
+  },
+  "us/words/you": {
+    "accent": "us",
+    "kind": "words",
+    "key": "you",
+    "text": "you",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 1,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:33:08.345Z"
   },
   "us/words/yum": {
     "accent": "us",
