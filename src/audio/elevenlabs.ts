@@ -70,13 +70,17 @@ export function clipText(clip: RequiredClip, accent: Accent): string {
  * sound stays quiet there; the "uh" makes it jump. Returns the frame to cut
  * at, or undefined when the take never turns voiced (nothing to cut).
  */
-export function voicingCutFrame(levels: number[], threshold = -35, high?: number[]): number | undefined {
+export function voicingCutFrame(levels: number[], threshold = -26, high?: number[]): number | undefined {
   const start = levels.findIndex((l) => l > -70);
   if (start === -1) return undefined;
-  // Voiced: loud low down, or (when the high band is given) low frequencies about as
-  // loud as the hiss above 2.5 kHz, which a voiceless sound never is.
-  const voiced = (l: number, i: number) => l > threshold || (high !== undefined && l > -45 && l >= (high[i] ?? -99) - 6);
-  const cut = levels.findIndex((l, i) => i > start && voiced(l, i));
+  // Voiced: clearly loud low down, or (when the high band is given) louder low down than
+  // the hiss above 2.5 kHz, which a voiceless sound never is. The pop that opens p, k or x
+  // has some low energy too, so the first 30 ms are skipped, and the voice must last 20 ms.
+  const voiced = (i: number) => {
+    const l = levels[i];
+    return l !== undefined && (l > threshold || (high !== undefined && l > -40 && l >= (high[i] ?? -99)));
+  };
+  const cut = levels.findIndex((_, i) => i > start + 2 && voiced(i) && voiced(i + 1));
   return cut === -1 ? undefined : cut;
 }
 

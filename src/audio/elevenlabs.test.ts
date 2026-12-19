@@ -38,15 +38,25 @@ describe('ElevenLabs generation rules', () => {
     const clean = [-85, -85, -59, -46, -47, -49, -51, -50, -45, -48, -53, -59, -64, -71, -77, -85];
     const withUh = [-86, -85, -72, -58, -49, -41, -46, -48, -44, -48, -40, -27, -22, -22, -26, -35, -54, -70];
     expect(voicingCutFrame(clean)).toBeUndefined();
-    expect(voicingCutFrame(withUh)).toBe(11);
+    expect(voicingCutFrame(withUh)).toBe(12);
     expect(voicingCutFrame([-90, -90])).toBeUndefined();
   });
 
   it('treats low frequencies as loud as the hiss as an "uh", even in a quiet take', () => {
-    const low = [-80, -50, -48, -44, -43];
-    const high = [-80, -20, -21, -46, -48];
-    expect(voicingCutFrame(low, -35)).toBeUndefined();
-    expect(voicingCutFrame(low, -35, high)).toBe(3);
+    const low = [-80, -50, -48, -45, -38, -37];
+    const high = [-80, -20, -21, -30, -40, -42];
+    expect(voicingCutFrame(low)).toBeUndefined();
+    expect(voicingCutFrame(low, -26, high)).toBe(4);
+  });
+
+  it('does not mistake the pop of p or x for an "uh"', () => {
+    // Measured on real generated takes, levelled to a -1 dB peak, from the first sound frame.
+    const pLow = [-36, -31, -34, -32, -29, -34, -35, -30, -20, -17, -15, -12, -10, -10];
+    const pHigh = [-29, -27, -24, -24, -25, -26, -26, -23, -24, -26, -26, -29, -29, -30];
+    expect(voicingCutFrame(pLow, -26, pHigh)).toBe(8); // the "uh" after the p
+    const xLow = [-34, -34, -32, -41, -40, -42, -43, -43, -46, -45, -46, -48, -50, -48];
+    const xHigh = [-20, -23, -23, -19, -14, -13, -13, -14, -14, -14, -14, -14, -15, -15];
+    expect(voicingCutFrame(xLow, -26, xHigh)).toBeUndefined(); // no "uh" at all
   });
 
   it('keeps a stop to a short puff', () => {

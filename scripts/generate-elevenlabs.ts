@@ -210,7 +210,7 @@ async function main() {
             const level = `${raw}.level.wav`;
             run(['-i', raw, '-af', `volume=${(-1 - peakDb(raw)).toFixed(2)}dB`, '-ac', '1', '-ar', '44100', level]);
             const high = bandLevels(level, 'high');
-            const frames = [voicingCutFrame(bandLevels(level, 'low'), -35, high), STOPS.has(clip.key) ? stopCutFrame(high) : undefined];
+            const frames = [voicingCutFrame(bandLevels(level, 'low'), -26, high), STOPS.has(clip.key) ? stopCutFrame(high) : undefined];
             const first = frames.filter((f): f is number => f !== undefined).sort((a, b) => a - b)[0];
             if (first !== undefined) cut = first / 100 - 0.005;
             rmSync(level, { force: true });
