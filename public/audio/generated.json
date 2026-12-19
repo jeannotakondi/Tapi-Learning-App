@@ -1,0 +1,83 @@
+{
+  "uk/sounds/a": {
+    "accent": "uk",
+    "kind": "sounds",
+    "key": "a",
+    "text": "/æ/",
+    "voice": "Alice (British)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:20:14.899Z"
+  },
+  "uk/sounds/d": {
+    "accent": "uk",
+    "kind": "sounds",
+    "key": "d",
+    "text": "/d/",
+    "voice": "Alice (British)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "status": "needs-listening",
+    "generatedAt": "2026-12-19T16:20:25.379Z"
+  },
+  "uk/sounds/i": {
+    "accent": "uk",
+    "kind": "sounds",
+    "key": "i",
+    "text": "/ɪ/",
+    "voice": "Alice (British)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:20:19.805Z"
+  },
+  "uk/sounds/m": {
+    "accent": "uk",
+    "kind": "sounds",
+    "key": "m",
+    "text": "/m/",
+    "voice": "Alice (British)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "status": "needs-listening",
+    "generatedAt": "2026-12-19T16:20:23.598Z"
+  },
+  "uk/sounds/n": {
+    "accent": "uk",
+    "kind": "sounds",
+    "key": "n",
+    "text": "/n/",
+    "voice": "Alice (British)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "status": "needs-listening",
+    "generatedAt": "2026-12-19T16:20:21.694Z"
+  },
+  "uk/sounds/s": {
+    "accent": "uk",
+    "kind": "sounds",
+    "key": "s",
+    "text": "/s/",
+    "voice": "Alice (British)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:20:13.138Z"
+  },
+  "uk/sounds/t": {
+    "accent": "uk",
+    "kind": "sounds",
+    "key": "t",
+    "text": "/t/",
+    "voice": "Alice (British)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "trimmed",
+    "generatedAt": "2026-12-19T16:20:17.171Z"
+  }
+}
