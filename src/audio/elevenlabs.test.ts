@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { requiredClips } from './files';
-import { clipText, GENERATED_KINDS, missingIpa, soundCheck, voicingCutFrame } from './elevenlabs';
+import { clipText, GENERATED_KINDS, missingIpa, soundCheck, stopCutFrame, voicingCutFrame } from './elevenlabs';
 
 describe('ElevenLabs generation rules', () => {
   it('has IPA for every sound in both accents', () => {
@@ -40,5 +40,19 @@ describe('ElevenLabs generation rules', () => {
     expect(voicingCutFrame(clean)).toBeUndefined();
     expect(voicingCutFrame(withUh)).toBe(11);
     expect(voicingCutFrame([-90, -90])).toBeUndefined();
+  });
+
+  it('treats low frequencies as loud as the hiss as an "uh", even in a quiet take', () => {
+    const low = [-80, -50, -48, -44, -43];
+    const high = [-80, -20, -21, -46, -48];
+    expect(voicingCutFrame(low, -35)).toBeUndefined();
+    expect(voicingCutFrame(low, -35, high)).toBe(3);
+  });
+
+  it('keeps a stop to a short puff', () => {
+    // Measured: a generated /t/ with 0.3 s of breath, hiss starting at frame 2.
+    const longPuff = [-81, -71, -38, -24, -20, -14, -13, -12, -13, -12, -12, -12, -13, -14, -17, -17, -19, -21, -23, -25, -27, -29, -30, -32];
+    expect(stopCutFrame(longPuff)).toBe(17);
+    expect(stopCutFrame([-80, -30, -20, -40, -60])).toBeUndefined();
   });
 });

@@ -30,7 +30,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ACCENTS, type Accent, type ClipKind, type RequiredClip, requiredClips } from '../src/audio/files';
-import { clipText, ELEVENLABS_API, GENERATED_KINDS, MODEL_ID, soundCheck, VOICES, voicingCutFrame } from '../src/audio/elevenlabs';
+import { clipText, ELEVENLABS_API, GENERATED_KINDS, MODEL_ID, soundCheck, STOPS, stopCutFrame, VOICES, voicingCutFrame } from '../src/audio/elevenlabs';
 import {
   audioDir,
   clipId,
@@ -111,11 +111,12 @@ function run(args: string[]) {
   if (r.status !== 0) throw new Error(`ffmpeg failed: ${(r.stderr ?? '').trim().split('\n').pop()}`);
 }
 
-/** Loudness below 400 Hz, one value per 10 ms: where the voice is. */
-function voiceLevels(file: string): number[] {
+/** Loudness per 10 ms in one band: 'low' (below 400 Hz, the voice) or 'high' (above 2.5 kHz, hiss). */
+function bandLevels(file: string, band: 'low' | 'high'): number[] {
+  const filter = band === 'low' ? 'lowpass=f=400' : 'highpass=f=2500';
   const r = spawnSync(
     'ffmpeg',
-    ['-hide_banner', '-i', file, '-af', 'lowpass=f=400,asetnsamples=441,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level', '-f', 'null', '-'],
+    ['-hide_banner', '-i', file, '-af', `${filter},asetnsamples=441,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level`, '-f', 'null', '-'],
     { encoding: 'utf8' },
   );
   return (r.stderr ?? '')
@@ -203,8 +204,17 @@ async function main() {
           const raw = `${takePath(accent, clip.kind, clip.key, take)}.raw.mp3`;
           mkdirSync(join(reviewDir, accent, clip.kind), { recursive: true });
           writeFileSync(raw, await speak(text, accent));
-          const cutFrame = check === 'voiceless' ? voicingCutFrame(voiceLevels(raw)) : undefined;
-          const cut = cutFrame === undefined ? undefined : cutFrame / 100 - 0.005;
+          let cut: number | undefined;
+          if (check === 'voiceless') {
+            // Measure at a fixed level, so a quiet take is judged like a loud one.
+            const level = `${raw}.level.wav`;
+            run(['-i', raw, '-af', `volume=${(-1 - peakDb(raw)).toFixed(2)}dB`, '-ac', '1', '-ar', '44100', level]);
+            const high = bandLevels(level, 'high');
+            const frames = [voicingCutFrame(bandLevels(level, 'low'), -35, high), STOPS.has(clip.key) ? stopCutFrame(high) : undefined];
+            const first = frames.filter((f): f is number => f !== undefined).sort((a, b) => a - b)[0];
+            if (first !== undefined) cut = first / 100 - 0.005;
+            rmSync(level, { force: true });
+          }
           finish(raw, takePath(accent, clip.kind, clip.key, take), cut);
           rmSync(raw, { force: true });
           results.push({ take, cut });
@@ -236,7 +246,7 @@ async function main() {
         saveGenerated(generated);
         made++;
         (status === 'needs-listening' ? report.listen : status === 'trimmed' ? report.trimmed : report.ready).push(id);
-        console.log(`  ${id}: ${status}${n > 1 ? ` (take ${best.take} of ${n})` : ''}`);
+        console.log(`  ${id}: ${status}${n > 1 && status !== 'needs-listening' ? ` (take ${best.take} of ${n})` : ''}`);
       } catch (error) {
         report.failed.push(`${id}: ${(error as Error).message}`);
         console.error(`  ${id}: FAILED, ${(error as Error).message}`);

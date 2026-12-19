@@ -70,11 +70,25 @@ export function clipText(clip: RequiredClip, accent: Accent): string {
  * sound stays quiet there; the "uh" makes it jump. Returns the frame to cut
  * at, or undefined when the take never turns voiced (nothing to cut).
  */
-export function voicingCutFrame(levels: number[], threshold = -35): number | undefined {
+export function voicingCutFrame(levels: number[], threshold = -35, high?: number[]): number | undefined {
   const start = levels.findIndex((l) => l > -70);
   if (start === -1) return undefined;
-  const cut = levels.findIndex((l, i) => i > start && l > threshold);
+  // Voiced: loud low down, or (when the high band is given) low frequencies about as
+  // loud as the hiss above 2.5 kHz, which a voiceless sound never is.
+  const voiced = (l: number, i: number) => l > threshold || (high !== undefined && l > -45 && l >= (high[i] ?? -99) - 6);
+  const cut = levels.findIndex((l, i) => i > start && voiced(l, i));
   return cut === -1 ? undefined : cut;
+}
+
+/** t, p and k are a short puff of air. A longer breath ("t-hhh") is cut back to this. */
+export const STOPS = new Set(['t', 'p', 'k']);
+export const STOP_FRAMES = 15; // 150 ms
+
+/** Where a stop's puff should end: STOP_FRAMES after the hiss starts, or undefined if it's short already. */
+export function stopCutFrame(high: number[], maxFrames = STOP_FRAMES): number | undefined {
+  const start = high.findIndex((h) => h > -40);
+  if (start === -1 || high.length <= start + maxFrames) return undefined;
+  return start + maxFrames;
 }
 
 /** Every sound id the lessons use must have IPA in both accents. */
