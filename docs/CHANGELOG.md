@@ -2,6 +2,16 @@
 
 Newest first. Each entry says what changed, why, and what went wrong along the way. Commit hashes are on `claude/optimistic-cerf-rhi6hi` unless noted.
 
+## 14 December 2026: first full Commons import attempt (stopped, nothing imported)
+
+- With the product owner's agreement, the importer ran from the cloud session using the project's GitHub page (`https://github.com/jeannotakondi/tapi-learning-app`) as its contact, instead of an email address.
+- The lookups worked: 407 UK words, tried under `En-uk-` and `En-gb-` names, came to 722 Commons file names, all checked. Wikimedia's API asked for pauses of 31 to 55 seconds four times along the way, and the importer waited each time as asked.
+- The downloads didn't. `upload.wikimedia.org` answered the first download with 429 and a 10-minute `Retry-After`, twice in a row. At that rate each word could take an hour and still fail, so the run was stopped by hand.
+- Nothing was written: the `words` folders stayed empty, `credits.json` stayed `[]`, and no `.part` files were left. The US words were never reached. The importer only reports how many words it found at the end, so the UK count was lost when it stopped.
+- Likely cause: the cloud session shares its outgoing connection with other users, and Wikimedia limits shared connections hard. This wasn't confirmed.
+- Next step: run the import from a home or office connection (KNOWN-ISSUES #2). The `NODE_USE_ENV_PROXY=1` setting is only needed inside the cloud session.
+- Possible improvement: print how many words were found before starting downloads, so a stopped run still reports it.
+
 ## 14 December 2026: fixes from the second-eyes review
 
 An independent pull request review ([reviews/2026-12-14-second-eyes-review.md](reviews/2026-12-14-second-eyes-review.md)) found three importer bugs that blocked the merge, plus smaller problems. All were fixed before the importer was first run for real:
