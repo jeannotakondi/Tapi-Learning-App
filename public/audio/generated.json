@@ -6176,6 +6176,52 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:27:23.689Z"
   },
+  "us/sounds/d": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "d",
+    "text": "/d/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "status": "needs-listening",
+    "generatedAt": "2026-12-19T16:27:33.430Z"
+  },
+  "us/sounds/e": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "e",
+    "text": "/ɛ/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:27:40.021Z"
+  },
+  "us/sounds/g": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "g",
+    "text": "/ɡ/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "status": "needs-listening",
+    "generatedAt": "2026-12-19T16:27:35.647Z"
+  },
+  "us/sounds/h": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "h",
+    "text": "/h/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "trimmed",
+    "generatedAt": "2026-12-19T16:27:46.286Z"
+  },
   "us/sounds/i": {
     "accent": "us",
     "kind": "sounds",
@@ -6188,6 +6234,17 @@
     "status": "ready",
     "generatedAt": "2026-12-19T16:27:27.792Z"
   },
+  "us/sounds/m": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "m",
+    "text": "/m/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "status": "needs-listening",
+    "generatedAt": "2026-12-19T16:27:31.479Z"
+  },
   "us/sounds/n": {
     "accent": "us",
     "kind": "sounds",
@@ -6198,6 +6255,29 @@
     "takes": 3,
     "status": "needs-listening",
     "generatedAt": "2026-12-19T16:27:29.619Z"
+  },
+  "us/sounds/o": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "o",
+    "text": "/ɑ/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:27:37.503Z"
+  },
+  "us/sounds/r": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "r",
+    "text": "/ɹ/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "status": "needs-listening",
+    "generatedAt": "2026-12-19T16:27:43.636Z"
   },
   "us/sounds/s": {
     "accent": "us",
@@ -6210,5 +6290,17 @@
     "take": 1,
     "status": "trimmed",
     "generatedAt": "2026-12-19T16:27:21.447Z"
+  },
+  "us/sounds/u": {
+    "accent": "us",
+    "kind": "sounds",
+    "key": "u",
+    "text": "/ʌ/",
+    "voice": "Bella (American)",
+    "model": "eleven_v4",
+    "takes": 3,
+    "take": 1,
+    "status": "ready",
+    "generatedAt": "2026-12-19T16:27:41.835Z"
   }
 }
