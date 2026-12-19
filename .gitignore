@@ -8,3 +8,9 @@ coverage
 design/stitch/ref-*
 dist-artifact
 tsconfig.tsbuildinfo
+audio-review/
+# Local secrets written by `elevenlabs onboard`
+/.env
+# Local secrets, such as ELEVENLABS_API_KEY
+.env
+.env.*

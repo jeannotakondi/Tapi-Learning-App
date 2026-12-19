@@ -1,0 +1,83 @@
+// Rules for generating Tapi's audio with ElevenLabs text to speech.
+// Pure functions only: scripts/generate-elevenlabs.ts does the network and file work.
+import { track } from '../curriculum';
+import type { Accent, ClipKind, RequiredClip } from './files';
+
+export const ELEVENLABS_API = 'https://api.elevenlabs.io';
+export const MODEL_ID = 'eleven_v4';
+
+/** ElevenLabs' own premade voices, chosen in the December 2026 listening test. */
+export const VOICES: Record<Accent, { id: string; name: string }> = {
+  uk: { id: 'Xb7hH8MSUJpSbSDYk0k2', name: 'Alice (British)' },
+  us: { id: 'hpp4J3VqNfWAUOO0d1Us', name: 'Bella (American)' },
+};
+
+/**
+ * Each sound in IPA. Eleven v4 reads IPA written between slashes. UK and US
+ * differ where the accents do: the o in "dog", r after vowels, oa, and so on.
+ */
+const UK: Record<string, string> = {
+  s: 's', a: 'æ', t: 't', p: 'p', i: 'ɪ', n: 'n', m: 'm', d: 'd', g: 'ɡ', o: 'ɒ',
+  k: 'k', e: 'e', u: 'ʌ', r: 'ɹ', h: 'h', b: 'b', f: 'f', l: 'l',
+  j: 'dʒ', v: 'v', w: 'w', x: 'ks', y: 'j', z: 'z', kw: 'kw',
+  ch: 'tʃ', sh: 'ʃ', th: 'θ', th_voiced: 'ð', ng: 'ŋ',
+  ai: 'eɪ', ee: 'iː', igh: 'aɪ', oa: 'əʊ', oo: 'uː', oo_short: 'ʊ', ar: 'ɑː', or: 'ɔː',
+  ur: 'ɜː', ow: 'aʊ', oi: 'ɔɪ', ear: 'ɪə', air: 'eə', ure: 'ʊə', er: 'ə', yoo: 'juː',
+}; // prettier-ignore
+
+const US: Record<string, string> = {
+  ...UK,
+  e: 'ɛ', o: 'ɑ', ee: 'i', oa: 'oʊ', oo: 'u', ar: 'ɑɹ', or: 'ɔɹ',
+  ur: 'ɝ', ear: 'ɪɹ', air: 'ɛɹ', ure: 'ʊɹ', er: 'ɚ', yoo: 'ju',
+}; // prettier-ignore
+
+export const SOUND_IPA: Record<Accent, Record<string, string>> = { uk: UK, us: US };
+
+/**
+ * How a generated sound is checked. Text to speech tends to add "uh" after a
+ * consonant. For voiceless sounds that "uh" is the only voiced part, so it can
+ * be found and cut. A voiced sound can't be told apart from its "uh" by
+ * measuring, so a person has to listen and pick a take.
+ */
+export type SoundCheck = 'vowel' | 'voiceless' | 'voiced';
+
+const VOICELESS = new Set(['s', 't', 'p', 'k', 'h', 'f', 'sh', 'ch', 'th', 'x']);
+const VOICED = new Set(['n', 'm', 'd', 'g', 'r', 'b', 'l', 'j', 'v', 'w', 'y', 'z', 'kw', 'th_voiced', 'ng']);
+
+export function soundCheck(soundId: string): SoundCheck {
+  if (VOICELESS.has(soundId)) return 'voiceless';
+  if (VOICED.has(soundId)) return 'voiced';
+  return 'vowel';
+}
+
+/** Blends aren't generated: the app builds them from the sound recordings, one tile at a time. */
+export const GENERATED_KINDS: ClipKind[] = ['sounds', 'words', 'tapi', 'stories'];
+
+/** The text sent to ElevenLabs for one clip. */
+export function clipText(clip: RequiredClip, accent: Accent): string {
+  if (clip.kind === 'sounds') {
+    const ipa = SOUND_IPA[accent][clip.key];
+    if (!ipa) throw new Error(`No IPA for sound "${clip.key}" in ${accent}. Add it to SOUND_IPA.`);
+    return `/${ipa}/`;
+  }
+  if (clip.kind === 'blends') throw new Error('Blends are built by the app, not generated.');
+  return clip.script;
+}
+
+/**
+ * Where to cut a voiceless sound so the "uh" after it goes. levels are the
+ * loudness below 400 Hz (the voice's range), in dB, one per 10 ms. A voiceless
+ * sound stays quiet there; the "uh" makes it jump. Returns the frame to cut
+ * at, or undefined when the take never turns voiced (nothing to cut).
+ */
+export function voicingCutFrame(levels: number[], threshold = -35): number | undefined {
+  const start = levels.findIndex((l) => l > -70);
+  if (start === -1) return undefined;
+  const cut = levels.findIndex((l, i) => i > start && l > threshold);
+  return cut === -1 ? undefined : cut;
+}
+
+/** Every sound id the lessons use must have IPA in both accents. */
+export function missingIpa(): string[] {
+  return Object.keys(track.sounds).flatMap((id) => (['uk', 'us'] as const).filter((a) => !SOUND_IPA[a][id]).map((a) => `${a}:${id}`));
+}

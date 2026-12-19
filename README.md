@@ -58,6 +58,18 @@ Each child has an accent, chosen when they're added and changeable on their page
 2. Save each recording as `public/audio/<accent>/<set>/<name>.mp3`, using the exact file name from the checklist. The accents are `uk` and `us`. The sets are `sounds`, `words`, `blends`, `tapi` and `stories`. Each child's checklist is for their own accent.
 3. Run `npm run audio:manifest` so the app knows which files exist, then rebuild.
 
+## Generating audio with ElevenLabs
+
+`npm run audio:generate` makes Tapi's sounds, words, lines and story pages with ElevenLabs text to speech, in a British voice (Alice) and an American voice (Bella). Blends aren't generated: the app builds them from the sounds. It needs `ELEVENLABS_API_KEY` and ffmpeg. Start with `npm run audio:generate -- --dry-run` to see what it would make and roughly how many credits it costs (about 7,800 for everything, both accents).
+
+Text to speech tends to add an "uh" after a consonant, which breaks blending, so sounds are checked before they reach the app:
+
+- Vowels go in as generated.
+- Voiceless sounds (s, t, p, k, f, h, sh, ch, th, x) have the "uh" cut off at the point where the voice starts.
+- Voiced sounds (b, d, g, j, l, m, n, ng, r, v, w, y, z, the th in "feather", qu) can't be checked by measuring. They stay out of the app until a person listens and picks a take: `npm run audio:pick -- uk b 2`.
+
+Every take is kept in `audio-review/` (not committed), with an `index.html` page for listening to them side by side. The generator never replaces a recording it didn't make, and it records what it made in `public/audio/generated.json`. Generate the final audio on a paid ElevenLabs plan: the free plan doesn't allow commercial use.
+
 ## Importing openly licensed word recordings
 
 `npm run audio:import` fills in single words from Wikimedia Commons, using the pronunciation files Wiktionary uses. It looks for `En-uk-<word>.ogg` and `En-gb-<word>.ogg` for UK English and `En-us-<word>.ogg` for US English. Other English recordings on Commons don't say which accent they are, so it skips them.

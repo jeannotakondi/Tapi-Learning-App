@@ -9,6 +9,7 @@ type Loaded = { status: 'loading' } | { status: 'ready'; credits: AudioCredit[] 
  */
 export function AudioCredits() {
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
+  const [generated, setGenerated] = useState<Record<string, { accent: string; status: string }>>({});
 
   useEffect(() => {
     let current = true;
@@ -23,15 +24,30 @@ export function AudioCredits() {
         if (current) setLoaded({ status: 'ready', credits: credits as AudioCredit[] });
       })
       .catch((e: Error) => current && setLoaded({ status: 'failed', reason: e.message }));
+    // Clips made with ElevenLabs text to speech. No file yet just means none were generated.
+    fetch(`${import.meta.env.BASE_URL}audio/generated.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((data: unknown) => {
+        if (current && data && typeof data === 'object' && !Array.isArray(data)) setGenerated(data as typeof generated);
+      })
+      .catch(() => undefined);
     return () => {
       current = false;
     };
   }, []);
+  const inApp = Object.values(generated).filter((c) => c.status !== 'needs-listening');
+  const generatedCount = (accent: string) => inApp.filter((c) => c.accent === accent).length;
 
   return (
     <section className="space-y-space-sm">
       <h2 className="px-1 text-headline-md">Audio credits</h2>
       <div className="space-y-space-sm rounded-lg bg-surface-container-low p-space-md text-body-sm shadow-sm">
+        {inApp.length > 0 && (
+          <p className="text-on-surface-variant">
+            Tapi&apos;s voice was made with ElevenLabs text to speech: {generatedCount('uk')} British English clips (voice: Alice) and{' '}
+            {generatedCount('us')} American English clips (voice: Bella).
+          </p>
+        )}
         {loaded.status === 'loading' && <p>Loading…</p>}
         {loaded.status === 'failed' && (
           <p role="alert" className="text-error">

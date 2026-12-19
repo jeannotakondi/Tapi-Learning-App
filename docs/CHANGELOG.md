@@ -2,6 +2,17 @@
 
 Newest first. Each entry says what changed, why, and what went wrong along the way. Commit hashes are on `claude/optimistic-cerf-rhi6hi` unless noted.
 
+## 19 December 2026: ElevenLabs test and generator
+
+- Researched ElevenLabs. From its own pricing page: Starter is $6 a month for 30,000 credits and Creator is $22 for 121,000. Text to speech on Eleven v4 costs 1 credit per character. Several review sites say commercial use starts at Starter; that hasn't been confirmed on ElevenLabs' own help pages.
+- Installed the ElevenLabs Claude Code plugin and allowed `api.us.elevenlabs.io` in the cloud environment. The product owner connected their ElevenLabs account (free plan).
+- Listening test through the ElevenLabs connector: 16 sounds and 5 words per accent, voices Alice (UK) and Bella (US), about 130 credits. Words sounded fine. Single sounds had an extra "uh" at the end, which the product owner heard and which measurements confirmed (one of two "t" takes turned voiced after the burst).
+- Decision: use ElevenLabs for all audio, but only ship sounds that end cleanly, then review feedback after a first test with children.
+- Added `npm run audio:generate` (`scripts/generate-elevenlabs.ts`, rules in `src/audio/elevenlabs.ts` with tests) and `npm run audio:pick`. Voiceless sounds have the "uh" cut automatically. Voiced sounds wait for a person to pick a take. Blends are left to the app. The grown-up "Audio credits" list now says which clips were made with ElevenLabs.
+- `.env` files are now ignored by git.
+- Not yet run against the ElevenLabs API: it needs an API key in the environment (see KNOWN-ISSUES #24). The automatic cut was checked only on the two test takes of "t".
+- Tests: 57 passed.
+
 ## 14 December 2026: first full Commons import attempt (stopped, nothing imported)
 
 - With the product owner's agreement, the importer ran from the cloud session using the project's GitHub page (`https://github.com/jeannotakondi/tapi-learning-app`) as its contact, instead of an email address.
