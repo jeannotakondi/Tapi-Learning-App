@@ -44,7 +44,12 @@ export function stopAudio() {
   finishCurrent = undefined;
 }
 
-function playFile(src: string): Promise<void> {
+/**
+ * Plays a recording. With overlapMs, it hands over that long before the end, so the
+ * next sound starts while this one fades: sounds then run together instead of stopping
+ * and starting. The sound itself keeps playing to its end.
+ */
+function playFile(src: string, overlapMs = 0): Promise<void> {
   return new Promise((resolve) => {
     const audio = new Audio(src);
     audio.volume = volume();
@@ -52,6 +57,11 @@ function playFile(src: string): Promise<void> {
     finishCurrent = resolve;
     audio.onended = () => resolve();
     audio.onerror = () => resolve();
+    if (overlapMs > 0) {
+      audio.onplaying = () => {
+        if (Number.isFinite(audio.duration)) setTimeout(resolve, Math.max(0, audio.duration * 1000 - overlapMs));
+      };
+    }
     audio.play().catch(() => resolve());
   });
 }
@@ -87,12 +97,12 @@ function speakText(text: string, rate = 0.85): Promise<void> {
   });
 }
 
-async function playClip(kind: ClipKind, key: string, fallbackText: string, rate?: number) {
+async function playClip(kind: ClipKind, key: string, fallbackText: string, rate?: number, overlapMs = 0) {
   await loadManifest();
   // Only the child's own accent: a UK child never hears a US recording, or the other way round.
   const accent = currentAccent();
   const file = manifest[accent]?.[kind]?.[key];
-  if (file) return playFile(clipPath(accent, kind, file));
+  if (file) return playFile(clipPath(accent, kind, file), overlapMs);
   return speakText(fallbackText, rate);
 }
 
@@ -120,8 +130,9 @@ export const say = {
   land(landId: string) {
     return playClip('tapi', `land-${landId}`, LAND_NAMES[landId] ?? landId);
   },
-  sound(soundId: string) {
-    return playClip('sounds', soundId, track.sounds[soundId]?.ttsHint ?? soundId, 0.7);
+  /** overlapMs lets the next sound start before this one has quite finished (fast blending). */
+  sound(soundId: string, overlapMs = 0) {
+    return playClip('sounds', soundId, track.sounds[soundId]?.ttsHint ?? soundId, 0.7, overlapMs);
   },
   /** Any single word: lesson words, tricky words, listening-game pictures. */
   word(text: string) {
@@ -152,15 +163,21 @@ export const say = {
       onPart?.([]);
       return;
     }
-    for (const gap of [450, 120]) {
-      for (let i = 0; i < word.tiles.length; i++) {
-        onPart?.([i]);
-        await say.sound(word.tiles[i].sound);
-        await pause(gap);
-      }
-      onPart?.([]);
-      await pause(300);
+    // Slowly, one sound at a time with a short gap...
+    for (let i = 0; i < word.tiles.length; i++) {
+      onPart?.([i]);
+      await say.sound(word.tiles[i].sound);
+      await pause(250);
     }
+    onPart?.([]);
+    await pause(300);
+    // ...then faster, each sound running into the next with no gap, so it starts to sound like the word.
+    for (let i = 0; i < word.tiles.length; i++) {
+      onPart?.([i]);
+      await say.sound(word.tiles[i].sound, 60);
+    }
+    onPart?.([]);
+    await pause(300);
   },
 };
 

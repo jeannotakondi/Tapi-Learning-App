@@ -39,15 +39,40 @@ export const SOUND_IPA: Record<Accent, Record<string, string>> = { uk: UK, us: U
  * be found and cut. A voiced sound can't be told apart from its "uh" by
  * measuring, so a person has to listen and pick a take.
  */
-export type SoundCheck = 'vowel' | 'voiceless' | 'voiced';
+export type SoundCheck = 'vowel' | 'hiss' | 'stop' | 'hum';
 
-const VOICELESS = new Set(['s', 't', 'p', 'k', 'h', 'f', 'sh', 'ch', 'th', 'x']);
-const VOICED = new Set(['n', 'm', 'd', 'g', 'r', 'b', 'l', 'j', 'v', 'w', 'y', 'z', 'kw', 'th_voiced', 'ng']);
+/** Voiceless sounds you can hold (sss, fff, shhh): the "uh" is found by measuring and cut. */
+const HISS = new Set(['s', 'h', 'f', 'sh', 'ch', 'th', 'x']);
+/** Popped sounds: only the pop is kept, about 0.12 s, then a soft fade. */
+const STOP = new Set(['t', 'p', 'k', 'b', 'd', 'g', 'j', 'kw']);
+/** Voiced sounds you can hold (mmm, nnn, zzz): asked for held, and only the steady start is kept. */
+const HUM = new Set(['m', 'n', 'ng', 'l', 'r', 'v', 'z', 'w', 'y', 'th_voiced']);
 
 export function soundCheck(soundId: string): SoundCheck {
-  if (VOICELESS.has(soundId)) return 'voiceless';
-  if (VOICED.has(soundId)) return 'voiced';
+  if (HISS.has(soundId)) return 'hiss';
+  if (STOP.has(soundId)) return 'stop';
+  if (HUM.has(soundId)) return 'hum';
   return 'vowel';
+}
+
+/**
+ * How much of a stop or hum to keep after the sound starts, and how long the
+ * fade at the end is. A long, gentle fade keeps the cut from sounding chopped.
+ * qu is k + w, so it needs longer than a single pop.
+ */
+export function keepAndFade(soundId: string): { keepMs: number; fadeMs: number } | undefined {
+  const check = soundCheck(soundId);
+  if (check === 'stop') return { keepMs: soundId === 'kw' ? 240 : 130, fadeMs: 50 };
+  if (check === 'hum') return { keepMs: 380, fadeMs: 90 };
+  return undefined;
+}
+
+/** Where to end a stop or hum: keepMs after the sound starts (full-band level above -40 dB, 10 ms frames). */
+export function holdCutFrame(levels: number[], keepMs: number): number | undefined {
+  const start = levels.findIndex((l) => l > -40);
+  const end = start + Math.round(keepMs / 10);
+  if (start === -1 || levels.length <= end) return undefined;
+  return end;
 }
 
 /** Blends aren't generated: the app builds them from the sound recordings, one tile at a time. */
@@ -58,7 +83,8 @@ export function clipText(clip: RequiredClip, accent: Accent): string {
   if (clip.kind === 'sounds') {
     const ipa = SOUND_IPA[accent][clip.key];
     if (!ipa) throw new Error(`No IPA for sound "${clip.key}" in ${accent}. Add it to SOUND_IPA.`);
-    return `/${ipa}/`;
+    // A held hum (/mː/) gives a long steady part to keep, before any "uh" comes in.
+    return soundCheck(clip.key) === 'hum' ? `/${ipa}ː/` : `/${ipa}/`;
   }
   if (clip.kind === 'blends') throw new Error('Blends are built by the app, not generated.');
   return clip.script;
@@ -84,16 +110,6 @@ export function voicingCutFrame(levels: number[], threshold = -26, high?: number
   return cut === -1 ? undefined : cut;
 }
 
-/** t, p and k are a short puff of air. A longer breath ("t-hhh") is cut back to this. */
-export const STOPS = new Set(['t', 'p', 'k']);
-export const STOP_FRAMES = 15; // 150 ms
-
-/** Where a stop's puff should end: STOP_FRAMES after the hiss starts, or undefined if it's short already. */
-export function stopCutFrame(high: number[], maxFrames = STOP_FRAMES): number | undefined {
-  const start = high.findIndex((h) => h > -40);
-  if (start === -1 || high.length <= start + maxFrames) return undefined;
-  return start + maxFrames;
-}
 
 /** Every sound id the lessons use must have IPA in both accents. */
 export function missingIpa(): string[] {

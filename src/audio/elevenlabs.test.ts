@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { requiredClips } from './files';
-import { clipText, GENERATED_KINDS, missingIpa, soundCheck, stopCutFrame, voicingCutFrame } from './elevenlabs';
+import { clipText, GENERATED_KINDS, holdCutFrame, keepAndFade, missingIpa, soundCheck, voicingCutFrame } from './elevenlabs';
 
 describe('ElevenLabs generation rules', () => {
   it('has IPA for every sound in both accents', () => {
@@ -25,10 +25,11 @@ describe('ElevenLabs generation rules', () => {
   });
 
   it('sorts sounds into the right checks', () => {
-    expect(soundCheck('t')).toBe('voiceless');
-    expect(soundCheck('sh')).toBe('voiceless');
-    expect(soundCheck('m')).toBe('voiced');
-    expect(soundCheck('b')).toBe('voiced');
+    expect(soundCheck('t')).toBe('stop');
+    expect(soundCheck('b')).toBe('stop');
+    expect(soundCheck('sh')).toBe('hiss');
+    expect(soundCheck('m')).toBe('hum');
+    expect(soundCheck('n')).toBe('hum');
     expect(soundCheck('a')).toBe('vowel');
     expect(soundCheck('igh')).toBe('vowel');
   });
@@ -62,7 +63,15 @@ describe('ElevenLabs generation rules', () => {
   it('keeps a stop to a short puff', () => {
     // Measured: a generated /t/ with 0.3 s of breath, hiss starting at frame 2.
     const longPuff = [-81, -71, -38, -24, -20, -14, -13, -12, -13, -12, -12, -12, -13, -14, -17, -17, -19, -21, -23, -25, -27, -29, -30, -32];
-    expect(stopCutFrame(longPuff)).toBe(17);
-    expect(stopCutFrame([-80, -30, -20, -40, -60])).toBeUndefined();
+    expect(holdCutFrame(longPuff, keepAndFade('t')!.keepMs)).toBe(15);
+    expect(holdCutFrame([-80, -30, -20, -40, -60], 130)).toBeUndefined();
+  });
+
+  it('asks for held hums and keeps only their steady start', () => {
+    expect(clipText({ kind: 'sounds', key: 'n', script: '' }, 'uk')).toBe('/nː/');
+    expect(clipText({ kind: 'sounds', key: 'p', script: '' }, 'uk')).toBe('/p/');
+    expect(keepAndFade('m')).toEqual({ keepMs: 380, fadeMs: 90 });
+    expect(keepAndFade('kw')!.keepMs).toBeGreaterThan(keepAndFade('p')!.keepMs);
+    expect(keepAndFade('s')).toBeUndefined();
   });
 });

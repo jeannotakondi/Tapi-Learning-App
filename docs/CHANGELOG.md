@@ -2,6 +2,18 @@
 
 Newest first. Each entry says what changed, why, and what went wrong along the way. Commit hashes are on `claude/optimistic-cerf-rhi6hi` unless noted.
 
+## 19 December 2026: listening feedback on sounds and blending
+
+The product owner listened and reported: "n" and "p" weren't good, and letters "broke" when pronounced (gaps between tiles, sounds cut off, and the voice changing mid-word).
+
+- "n" (and every voiced sound) wasn't an ElevenLabs recording yet: it was waiting for a pick, so the app used the computer voice. That also caused the voice to change mid-word.
+- "p" still had some "uh" after the pop, and every cut ended with a 10 ms fade, which sounded chopped.
+- Decision: keep using ElevenLabs for consonants (not a person), and keep improving the processing.
+- Sounds are now handled in three groups. Hiss sounds (s, f, sh, th, h, ch, x): the "uh" is found by measuring and cut. Stops (t, p, k, b, d, g, j, qu): only the pop is kept (130 ms, 240 ms for qu) with a 50 ms fade. Hums (m, n, ng, l, r, v, z, w, y, the th in "feather"): asked for as a held sound (/nː/) and only the steady start is kept (380 ms) with a 90 ms fade. Stops and hums go into the app straight away, marked "check by ear".
+- Blending: the slow pass now waits 250 ms between tiles (was 450), and the fast pass runs each sound into the next with a 60 ms overlap (was a 120 ms gap), so it sounds like the word.
+- All 25 consonants were regenerated in both accents (about 530 credits). Every sound is now an ElevenLabs recording: 517 per accent.
+- Not verified by ear yet. Tests: 61 passed.
+
 ## 19 December 2026: full ElevenLabs run (free plan, for testing)
 
 - The product owner added an ElevenLabs API key (Text to Speech access) as a network secret in the cloud environment, and chose to generate on the free plan for testing.

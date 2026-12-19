@@ -55,8 +55,9 @@
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:41.505Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:40.680Z"
   },
   "uk/sounds/ch": {
     "accent": "uk",
@@ -68,7 +69,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:35:00.827Z"
+    "generatedAt": "2026-12-19T17:22:05.242Z"
   },
   "uk/sounds/d": {
     "accent": "uk",
@@ -78,8 +79,9 @@
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:25.379Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:28.897Z"
   },
   "uk/sounds/e": {
     "accent": "uk",
@@ -139,7 +141,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:34:55.881Z"
+    "generatedAt": "2026-12-19T17:21:43.196Z"
   },
   "uk/sounds/g": {
     "accent": "uk",
@@ -149,8 +151,9 @@
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:27.979Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:31.052Z"
   },
   "uk/sounds/h": {
     "accent": "uk",
@@ -162,7 +165,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:34:53.390Z"
+    "generatedAt": "2026-12-19T17:21:37.961Z"
   },
   "uk/sounds/i": {
     "accent": "uk",
@@ -196,8 +199,9 @@
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:47.984Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:48.031Z"
   },
   "uk/sounds/k": {
     "accent": "uk",
@@ -208,8 +212,8 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:34:51.013Z"
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:33.211Z"
   },
   "uk/sounds/kw": {
     "accent": "uk",
@@ -219,52 +223,57 @@
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:59.818Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:02.836Z"
   },
   "uk/sounds/l": {
     "accent": "uk",
     "kind": "sounds",
     "key": "l",
-    "text": "/l/",
+    "text": "/lː/",
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:45.968Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:45.509Z"
   },
   "uk/sounds/m": {
     "accent": "uk",
     "kind": "sounds",
     "key": "m",
-    "text": "/m/",
+    "text": "/mː/",
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:23.598Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:26.531Z"
   },
   "uk/sounds/n": {
     "accent": "uk",
     "kind": "sounds",
     "key": "n",
-    "text": "/n/",
+    "text": "/nː/",
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:21.694Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:23.944Z"
   },
   "uk/sounds/ng": {
     "accent": "uk",
     "kind": "sounds",
     "key": "ng",
-    "text": "/ŋ/",
+    "text": "/ŋː/",
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:21:11.505Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:15.141Z"
   },
   "uk/sounds/o": {
     "accent": "uk",
@@ -359,19 +368,20 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:34:48.505Z"
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:21.656Z"
   },
   "uk/sounds/r": {
     "accent": "uk",
     "kind": "sounds",
     "key": "r",
-    "text": "/ɹ/",
+    "text": "/ɹː/",
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:37.401Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:35.570Z"
   },
   "uk/sounds/s": {
     "accent": "uk",
@@ -383,7 +393,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:34:43.423Z"
+    "generatedAt": "2026-12-19T17:21:17.654Z"
   },
   "uk/sounds/sh": {
     "accent": "uk",
@@ -395,7 +405,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:35:03.524Z"
+    "generatedAt": "2026-12-19T17:22:07.972Z"
   },
   "uk/sounds/t": {
     "accent": "uk",
@@ -406,8 +416,8 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:34:46.030Z"
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:19.712Z"
   },
   "uk/sounds/th": {
     "accent": "uk",
@@ -417,20 +427,21 @@
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "take": 1,
+    "take": 2,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:35:06.054Z"
+    "generatedAt": "2026-12-19T17:22:10.276Z"
   },
   "uk/sounds/th_voiced": {
     "accent": "uk",
     "kind": "sounds",
     "key": "th_voiced",
-    "text": "/ð/",
+    "text": "/ðː/",
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:21:09.613Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:12.851Z"
   },
   "uk/sounds/u": {
     "accent": "uk",
@@ -472,23 +483,25 @@
     "accent": "uk",
     "kind": "sounds",
     "key": "v",
-    "text": "/v/",
+    "text": "/vː/",
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:49.741Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:50.467Z"
   },
   "uk/sounds/w": {
     "accent": "uk",
     "kind": "sounds",
     "key": "w",
-    "text": "/w/",
+    "text": "/wː/",
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:51.626Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:53.134Z"
   },
   "uk/sounds/x": {
     "accent": "uk",
@@ -500,18 +513,19 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:34:58.409Z"
+    "generatedAt": "2026-12-19T17:21:55.866Z"
   },
   "uk/sounds/y": {
     "accent": "uk",
     "kind": "sounds",
     "key": "y",
-    "text": "/j/",
+    "text": "/jː/",
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:56.029Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:21:58.280Z"
   },
   "uk/sounds/yoo": {
     "accent": "uk",
@@ -529,12 +543,13 @@
     "accent": "uk",
     "kind": "sounds",
     "key": "z",
-    "text": "/z/",
+    "text": "/zː/",
     "voice": "Alice (British)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:20:57.982Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:00.492Z"
   },
   "uk/stories/story-1-p1": {
     "accent": "uk",
@@ -6244,8 +6259,9 @@
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:27:47.970Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:40.198Z"
   },
   "us/sounds/ch": {
     "accent": "us",
@@ -6257,7 +6273,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:35:25.332Z"
+    "generatedAt": "2026-12-19T17:23:03.877Z"
   },
   "us/sounds/d": {
     "accent": "us",
@@ -6267,8 +6283,9 @@
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:27:33.430Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:28.464Z"
   },
   "us/sounds/e": {
     "accent": "us",
@@ -6328,7 +6345,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:35:20.319Z"
+    "generatedAt": "2026-12-19T17:22:42.626Z"
   },
   "us/sounds/g": {
     "accent": "us",
@@ -6338,8 +6355,9 @@
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:27:35.647Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:30.613Z"
   },
   "us/sounds/h": {
     "accent": "us",
@@ -6351,7 +6369,7 @@
     "takes": 3,
     "take": 1,
     "status": "trimmed",
-    "generatedAt": "2026-12-19T16:35:17.731Z"
+    "generatedAt": "2026-12-19T17:22:37.399Z"
   },
   "us/sounds/i": {
     "accent": "us",
@@ -6385,8 +6403,9 @@
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:27:54.552Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:47.174Z"
   },
   "us/sounds/k": {
     "accent": "us",
@@ -6397,8 +6416,8 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:35:15.452Z"
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:32.648Z"
   },
   "us/sounds/kw": {
     "accent": "us",
@@ -6408,52 +6427,57 @@
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:28:05.684Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:23:01.480Z"
   },
   "us/sounds/l": {
     "accent": "us",
     "kind": "sounds",
     "key": "l",
-    "text": "/l/",
+    "text": "/lː/",
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:27:52.428Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:44.858Z"
   },
   "us/sounds/m": {
     "accent": "us",
     "kind": "sounds",
     "key": "m",
-    "text": "/m/",
+    "text": "/mː/",
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:27:31.479Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:26.344Z"
   },
   "us/sounds/n": {
     "accent": "us",
     "kind": "sounds",
     "key": "n",
-    "text": "/n/",
+    "text": "/nː/",
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:27:29.619Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:24.149Z"
   },
   "us/sounds/ng": {
     "accent": "us",
     "kind": "sounds",
     "key": "ng",
-    "text": "/ŋ/",
+    "text": "/ŋː/",
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:28:17.172Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:23:13.576Z"
   },
   "us/sounds/o": {
     "accent": "us",
@@ -6548,19 +6572,20 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:35:13.117Z"
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:22.018Z"
   },
   "us/sounds/r": {
     "accent": "us",
     "kind": "sounds",
     "key": "r",
-    "text": "/ɹ/",
+    "text": "/ɹː/",
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:27:43.636Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:35.111Z"
   },
   "us/sounds/s": {
     "accent": "us",
@@ -6570,9 +6595,9 @@
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "take": 1,
+    "take": 2,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:35:08.623Z"
+    "generatedAt": "2026-12-19T17:22:17.751Z"
   },
   "us/sounds/sh": {
     "accent": "us",
@@ -6584,7 +6609,7 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:35:27.995Z"
+    "generatedAt": "2026-12-19T17:23:06.505Z"
   },
   "us/sounds/t": {
     "accent": "us",
@@ -6595,8 +6620,8 @@
     "model": "eleven_v4",
     "takes": 3,
     "take": 1,
-    "status": "trimmed",
-    "generatedAt": "2026-12-19T16:35:10.912Z"
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:19.925Z"
   },
   "us/sounds/th": {
     "accent": "us",
@@ -6606,20 +6631,21 @@
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "take": 2,
+    "take": 3,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:35:31.073Z"
+    "generatedAt": "2026-12-19T17:23:09.017Z"
   },
   "us/sounds/th_voiced": {
     "accent": "us",
     "kind": "sounds",
     "key": "th_voiced",
-    "text": "/ð/",
+    "text": "/ðː/",
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:28:15.270Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:23:11.244Z"
   },
   "us/sounds/u": {
     "accent": "us",
@@ -6661,23 +6687,25 @@
     "accent": "us",
     "kind": "sounds",
     "key": "v",
-    "text": "/v/",
+    "text": "/vː/",
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:27:56.592Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:49.471Z"
   },
   "us/sounds/w": {
     "accent": "us",
     "kind": "sounds",
     "key": "w",
-    "text": "/w/",
+    "text": "/wː/",
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:27:58.343Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:51.873Z"
   },
   "us/sounds/x": {
     "accent": "us",
@@ -6689,18 +6717,19 @@
     "takes": 3,
     "take": 1,
     "status": "ready",
-    "generatedAt": "2026-12-19T16:35:22.916Z"
+    "generatedAt": "2026-12-19T17:22:54.414Z"
   },
   "us/sounds/y": {
     "accent": "us",
     "kind": "sounds",
     "key": "y",
-    "text": "/j/",
+    "text": "/jː/",
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:28:02.077Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:56.711Z"
   },
   "us/sounds/yoo": {
     "accent": "us",
@@ -6718,12 +6747,13 @@
     "accent": "us",
     "kind": "sounds",
     "key": "z",
-    "text": "/z/",
+    "text": "/zː/",
     "voice": "Bella (American)",
     "model": "eleven_v4",
     "takes": 3,
-    "status": "needs-listening",
-    "generatedAt": "2026-12-19T16:28:03.900Z"
+    "take": 1,
+    "status": "check-by-ear",
+    "generatedAt": "2026-12-19T17:22:59.159Z"
   },
   "us/stories/story-1-p1": {
     "accent": "us",

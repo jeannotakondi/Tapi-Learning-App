@@ -24,8 +24,11 @@ export interface GeneratedClip {
   takes: number;
   /** The take in the app. Unset while a voiced sound waits for a person to pick one. */
   take?: number;
-  /** ready: as generated. trimmed: "uh" cut off. needs-listening: not in the app yet. picked: chosen by ear. */
-  status: 'ready' | 'trimmed' | 'needs-listening' | 'picked';
+  /**
+   * ready: as generated. trimmed: "uh" cut off. check-by-ear: a stop or hum kept short, in the
+   * app but a person should listen. needs-listening: not in the app yet. picked: chosen by ear.
+   */
+  status: 'ready' | 'trimmed' | 'check-by-ear' | 'needs-listening' | 'picked';
   generatedAt: string;
 }
 
@@ -61,6 +64,7 @@ const escape = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': 
 const LABEL: Record<GeneratedClip['status'], string> = {
   ready: 'In the app',
   trimmed: 'In the app, "uh" cut off',
+  'check-by-ear': 'In the app, kept short: listen and pick the best take',
   picked: 'In the app, picked by ear',
   'needs-listening': 'NOT in the app: listen and pick a take',
 };

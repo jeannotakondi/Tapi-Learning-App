@@ -30,7 +30,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ACCENTS, type Accent, type ClipKind, type RequiredClip, requiredClips } from '../src/audio/files';
-import { clipText, ELEVENLABS_API, GENERATED_KINDS, MODEL_ID, soundCheck, STOPS, stopCutFrame, VOICES, voicingCutFrame } from '../src/audio/elevenlabs';
+import { clipText, ELEVENLABS_API, GENERATED_KINDS, holdCutFrame, keepAndFade, MODEL_ID, soundCheck, VOICES, voicingCutFrame } from '../src/audio/elevenlabs';
 import {
   audioDir,
   clipId,
@@ -111,9 +111,9 @@ function run(args: string[]) {
   if (r.status !== 0) throw new Error(`ffmpeg failed: ${(r.stderr ?? '').trim().split('\n').pop()}`);
 }
 
-/** Loudness per 10 ms in one band: 'low' (below 400 Hz, the voice) or 'high' (above 2.5 kHz, hiss). */
-function bandLevels(file: string, band: 'low' | 'high'): number[] {
-  const filter = band === 'low' ? 'lowpass=f=400' : 'highpass=f=2500';
+/** Loudness per 10 ms: 'low' (below 400 Hz, the voice), 'high' (above 2.5 kHz, hiss) or 'full'. */
+function bandLevels(file: string, band: 'low' | 'high' | 'full'): number[] {
+  const filter = band === 'low' ? 'lowpass=f=400' : band === 'high' ? 'highpass=f=2500' : 'anull';
   const r = spawnSync(
     'ffmpeg',
     ['-hide_banner', '-i', file, '-af', `${filter},asetnsamples=441,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level`, '-f', 'null', '-'],
@@ -141,12 +141,14 @@ function duration(file: string): number {
 
 /**
  * Mono 44.1 kHz MP3 at a steady level, silence trimmed. A cut time ends the clip
- * there with a 10 ms fade (used to remove the "uh" after a voiceless sound).
+ * there, fading out over fadeSeconds so the end sounds natural, not chopped.
  */
-function finish(input: string, output: string, cutSeconds?: number) {
+function finish(input: string, output: string, cutSeconds?: number, fadeSeconds = 0.04) {
   const trim = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03';
   const filters = [
-    ...(cutSeconds === undefined ? [] : [`atrim=end=${cutSeconds.toFixed(3)}`, `afade=t=out:st=${Math.max(0, cutSeconds - 0.01).toFixed(3)}:d=0.01`]),
+    ...(cutSeconds === undefined
+      ? []
+      : [`atrim=end=${cutSeconds.toFixed(3)}`, `afade=t=out:st=${Math.max(0, cutSeconds - fadeSeconds).toFixed(3)}:d=${fadeSeconds.toFixed(3)}`]),
     trim,
     'areverse',
     trim,
@@ -205,32 +207,33 @@ async function main() {
           mkdirSync(join(reviewDir, accent, clip.kind), { recursive: true });
           writeFileSync(raw, await speak(text, accent));
           let cut: number | undefined;
-          if (check === 'voiceless') {
+          let fade = 0.04;
+          if (check === 'hiss' || check === 'stop' || check === 'hum') {
             // Measure at a fixed level, so a quiet take is judged like a loud one.
             const level = `${raw}.level.wav`;
             run(['-i', raw, '-af', `volume=${(-1 - peakDb(raw)).toFixed(2)}dB`, '-ac', '1', '-ar', '44100', level]);
-            const high = bandLevels(level, 'high');
-            const frames = [voicingCutFrame(bandLevels(level, 'low'), -26, high), STOPS.has(clip.key) ? stopCutFrame(high) : undefined];
-            const first = frames.filter((f): f is number => f !== undefined).sort((a, b) => a - b)[0];
-            if (first !== undefined) cut = first / 100 - 0.005;
+            const hold = keepAndFade(clip.key);
+            const frame =
+              check === 'hiss'
+                ? voicingCutFrame(bandLevels(level, 'low'), -26, bandLevels(level, 'high'))
+                : holdCutFrame(bandLevels(level, 'full'), hold!.keepMs);
+            if (frame !== undefined) cut = frame / 100;
+            if (hold) fade = hold.fadeMs / 1000;
             rmSync(level, { force: true });
           }
-          finish(raw, takePath(accent, clip.kind, clip.key, take), cut);
+          finish(raw, takePath(accent, clip.kind, clip.key, take), cut, fade);
           rmSync(raw, { force: true });
           results.push({ take, cut });
         }
-        // Prefer a take that needed no cutting; voiced sounds wait for a person.
+        // Prefer a hiss take that needed no cutting. Stops and hums go in straight away, so the
+        // voice never switches to the computer voice mid-word, but a person should check them.
         const best = results.find((r) => r.cut === undefined) ?? results[0];
         const status: GeneratedClip['status'] =
-          check === 'voiced' ? 'needs-listening' : best.cut !== undefined ? 'trimmed' : 'ready';
+          check === 'stop' || check === 'hum' ? 'check-by-ear' : best.cut !== undefined ? 'trimmed' : 'ready';
         const target = join(audioDir, accent, clip.kind, `${clip.key}.mp3`);
-        if (status === 'needs-listening') {
-          rmSync(target, { force: true }); // An older generated take must not stay in the app unheard.
-        } else {
-          mkdirSync(join(audioDir, accent, clip.kind), { recursive: true });
-          copyFileSync(takePath(accent, clip.kind, clip.key, best.take), `${target}.part`);
-          renameSync(`${target}.part`, target);
-        }
+        mkdirSync(join(audioDir, accent, clip.kind), { recursive: true });
+        copyFileSync(takePath(accent, clip.kind, clip.key, best.take), `${target}.part`);
+        renameSync(`${target}.part`, target);
         generated[id] = {
           accent,
           kind: clip.kind,
@@ -239,14 +242,14 @@ async function main() {
           voice: VOICES[accent].name,
           model: MODEL_ID,
           takes: n,
-          take: status === 'needs-listening' ? undefined : best.take,
+          take: best.take,
           status,
           generatedAt: new Date().toISOString(),
         };
         saveGenerated(generated);
         made++;
-        (status === 'needs-listening' ? report.listen : status === 'trimmed' ? report.trimmed : report.ready).push(id);
-        console.log(`  ${id}: ${status}${n > 1 && status !== 'needs-listening' ? ` (take ${best.take} of ${n})` : ''}`);
+        (status === 'check-by-ear' ? report.listen : status === 'trimmed' ? report.trimmed : report.ready).push(id);
+        console.log(`  ${id}: ${status}${n > 1 ? ` (take ${best.take} of ${n})` : ''}`);
       } catch (error) {
         report.failed.push(`${id}: ${(error as Error).message}`);
         console.error(`  ${id}: FAILED, ${(error as Error).message}`);
@@ -260,8 +263,8 @@ async function main() {
     }
   }
 
-  console.log(`\nIn the app now: ${report.ready.length} as generated, ${report.trimmed.length} with the "uh" cut off.`);
-  console.log(`Waiting for a person to listen (voiced sounds): ${report.listen.length}${report.listen.length ? `\n  ${report.listen.join(', ')}` : ''}`);
+  console.log(`\nIn the app now: ${report.ready.length} as generated, ${report.trimmed.length} with the "uh" cut off, ${report.listen.length} kept short.`);
+  console.log(`Kept short, to check by ear (stops and hums): ${report.listen.length}${report.listen.length ? `\n  ${report.listen.join(', ')}` : ''}`);
   console.log(`Listen to every take: open ${join('audio-review', 'index.html')}. Pick one with: npm run audio:pick -- <accent> <sound> <take>`);
   if (report.failed.length) {
     console.log(`FAILED (${report.failed.length}):\n  ${report.failed.join('\n  ')}`);
